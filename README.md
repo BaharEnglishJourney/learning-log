@@ -43,3 +43,5 @@ above the previous week's entry.
 | Week | Dates | Linguistics | Other topics |
 |---|---|---|---|
 | [Week 1](weeks/week-01.md) | 1–4 Dec 2026 (short week) | Yule: Preface, Ch. 1 | Python setup, Italian units 1–3, Kahneman |
+| [Week 2](weeks/week-02.md) | 5–11 Dec 2026 | Yule: Ch. 2 | Python variables, Italian unit 4, Kahneman |
+
