@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 4 · Tempo libero — Nuovo Espresso 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Palette (varies per lesson) ===== */
+:root{
+  --primary:#34407A; --primary-dark:#1F2756; --accent:#D4902A; --bg:#F5F6FB; --surface:#FFFFFF;
+  --ink:#1E2133; --muted:#565B73; --line:#DADDEB; --tint:#E7E9F5;
+  --hl1:#FFE6A3; --hl2:#7A5AC8; --hl3:#D7EFD2;
+  --ok:#1E7A3A; --ok-bg:#E5F4EA; --bad:#B3261E; --bad-bg:#FCE9E7; --near:#8A5300; --near-bg:#FFF1D9;
+  --nav-h:56px;
+}
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.78;color:var(--ink);background:var(--bg);overflow-x:hidden;padding-top:var(--nav-h);padding-bottom:140px;-webkit-text-size-adjust:100%}
+p,li,td,th,h1,h2,h3,h4,h5,div,span,label,button,a,summary,dd,dt{overflow-wrap:break-word;word-break:break-word}
+img,table,video,iframe,svg{max-width:100%}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.25;color:var(--primary-dark);margin:1.2em 0 .5em}
+h3{font-size:1.35rem} h4{font-size:1.1rem}
+a{color:var(--primary-dark)}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.ipa{font-family:'Inter',sans-serif;color:var(--muted);font-size:.92em;white-space:nowrap}
+.page{max-width:900px;margin:0 auto;padding:0 18px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* ===== Progress bar + Nav ===== */
+.progress-bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:1003;transition:width .08s linear}
+.top-nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--primary-dark);color:#fff;z-index:1002;display:flex;align-items:center;gap:8px;padding:4px 10px 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:9px;height:38px;min-width:40px;padding:0 10px;font:600 15px 'Inter',sans-serif;cursor:pointer;flex-shrink:0}
+.nav-btn:hover,.nav-btn:focus-visible{background:rgba(255,255,255,.2)}
+.nav-btn.fa-btn{font-family:'Vazirmatn',sans-serif}
+.nav-btn[aria-pressed="false"]{opacity:.65;text-decoration:line-through}
+.nav-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px;word-break:normal}
+.score-badge{flex-shrink:0;font-size:13px;font-weight:700;background:#fff;color:var(--primary-dark);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.nav-menu{position:fixed;top:var(--nav-h);left:0;right:0;max-height:calc(100vh - var(--nav-h));overflow-y:auto;background:var(--surface);z-index:1001;box-shadow:0 10px 30px rgba(0,0,0,.2);display:none}
+.nav-menu.open{display:block}
+.nav-menu-inner{max-width:900px;margin:0 auto;padding:6px 0 12px}
+.nav-menu a{display:block;padding:10px 20px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
+.nav-menu a:hover{background:var(--tint)}
+.nav-menu a.active{background:var(--tint);color:var(--primary-dark);font-weight:700;border-left:4px solid var(--primary)}
+
+/* ===== Header ===== */
+.lesson-header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;margin:0 -18px;padding:34px 24px 26px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.lesson-header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.lesson-header h1{color:#fff;font-size:clamp(1.9rem,6vw,2.9rem);margin:.15em 0 .1em}
+.lesson-header .en-title{font-size:1.1rem;opacity:.95;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
+.cast{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cast span{background:rgba(0,0,0,.18);border-radius:10px;padding:4px 10px;font-size:13.5px}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0}
+.howto ol{margin:.3em 0 0 1.1em;padding:0}
+
+/* ===== TOC ===== */
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:20px 0 10px}
+.toc h2{margin:0 0 8px;font-size:1.3rem}
+.toc ol{columns:2;column-gap:28px;margin:0;padding:0;list-style:none;counter-reset:toc}
+.toc li{break-inside:avoid;padding:5px 0;counter-increment:toc}
+.toc li a{text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.toc li a::before{content:counter(toc);flex-shrink:0;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--primary-dark);font-weight:700;font-size:13px}
+.toc li a:hover{color:var(--primary-dark);text-decoration:underline}
+.toc ul{list-style:none;padding:0 0 0 36px;margin:2px 0}
+.toc ul li{counter-increment:none;padding:1px 0;font-size:14px}
+.toc ul li a::before{content:"–";background:none;width:auto;height:auto}
+
+/* ===== Sections + sticky headers ===== */
+.lesson-section{padding:4px 0 30px;border-bottom:1px solid var(--line)}
+.section-title{position:sticky;top:var(--nav-h);z-index:40;background:var(--bg);margin:0 -18px 14px;padding:12px 18px 10px;font-size:clamp(1.3rem,4.4vw,1.75rem);border-bottom:2px solid var(--primary);display:flex;gap:10px;align-items:baseline}
+.section-title .num{font-family:'Inter',sans-serif;font-size:.8em;font-weight:700;color:#fff;background:var(--primary);border-radius:8px;padding:0 8px;flex-shrink:0}
+.sub-title{border-left:5px solid var(--accent);padding-left:12px}
+
+/* ===== Highlights ===== */
+.g1{background:var(--hl1);border-radius:3px;padding:0 2px}
+.g2{border-bottom:3px solid var(--hl2);padding-bottom:1px}
+.g3{background:var(--hl3);border-radius:3px;padding:0 2px}
+.vv{font-weight:700;color:var(--primary-dark)}
+.story.hl-off .g1,.story.hl-off .g3{background:none;padding:0}
+.story.hl-off .g2{border-bottom:0}
+.story.hl-off .vv{font-weight:inherit;color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:8px 0}
+.legend span{white-space:nowrap}
+
+/* ===== Story ===== */
+.warmup{background:var(--tint);border-radius:14px;padding:14px 18px;margin:12px 0}
+.story-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px;margin:16px 0}
+.scene-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.scene-head h3{margin:0;font-size:1.2rem}
+.scene-setting{font-style:italic;color:var(--muted);margin:0 0 10px;font-size:15px}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.line.right{flex-direction:row-reverse}
+.avatar{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.bubble{background:var(--bg);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 12px;max-width:min(560px,calc(100% - 48px))}
+.line.right .bubble{border-radius:16px 4px 16px 16px;background:var(--tint)}
+.who{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.line-it{display:inline}
+.say{background:none;border:0;cursor:pointer;font-size:15px;padding:0 3px;vertical-align:baseline;opacity:.75}
+.say:hover{opacity:1}
+.no-tts .say,.no-tts .say-scene{display:none}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.post-head b{display:block;line-height:1.2}
+.post .tags{color:var(--primary-dark);font-weight:600}
+.gloss{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* ===== Buttons ===== */
+.btn{font:600 14.5px 'Inter',sans-serif;border-radius:10px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary-dark);padding:7px 14px;cursor:pointer;line-height:1.3}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-dark)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+
+/* ===== Cards / boxes ===== */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0}
+.box h4{margin-top:.2em}
+.callout{border-left:5px solid var(--primary);background:var(--tint);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.context-ref{background:var(--surface);border:1px dashed var(--primary);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
+.context-ref::before{content:"📖 Dal racconto";display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.errors{background:var(--bad-bg);border-radius:12px;padding:12px 16px;margin:16px 0}
+.errors h4{color:var(--bad);margin:.1em 0 .4em;font-family:'Inter',sans-serif;font-size:1rem}
+.err-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.err-row:last-child{border-bottom:0}
+.err-row .x{color:var(--bad);text-decoration:line-through}
+.err-row .v{color:var(--ok);font-weight:600}
+.err-row .why{grid-column:1/-1;font-size:14px;color:var(--muted)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:12px;border:1px solid var(--line);background:var(--surface);max-width:100%}
+.table-wrap .scroll-hint{display:none;position:sticky;left:0;font-size:12px;font-weight:700;color:var(--primary-dark);background:var(--tint);padding:3px 10px}
+.table-wrap.is-scrollable .scroll-hint{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{word-break:normal;overflow-wrap:break-word;padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);color:var(--primary-dark);font-weight:700;font-size:14px}
+tr:last-child td{border-bottom:0}
+table.wide{min-width:560px}
+
+/* ===== Visual aids ===== */
+.spectrum{margin:18px 0}
+.spectrum-bar{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--hl3),var(--hl1),var(--accent))}
+.spectrum-labels{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px}
+.spectrum-labels span{font-size:14px;text-align:center;flex:1;min-width:70px}
+.spectrum-ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:17px}
+.blk{border-radius:8px;padding:4px 10px;font-weight:600;border:1.5px solid var(--line);background:var(--surface)}
+.blk.a{background:var(--hl1)} .blk.b{background:var(--hl3)} .blk.c{background:var(--tint)}
+.two-doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.door{border-radius:14px;padding:12px 14px;border:2px solid var(--line);background:var(--surface)}
+.door h4{margin:0 0 6px;font-family:'Inter',sans-serif;font-size:15px}
+.timeline{display:flex;margin:16px 0;border-radius:12px;overflow:hidden;font-size:13.5px;text-align:center}
+.timeline div{padding:10px 6px;color:#1b1b1b}
+.wordmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:14px 0}
+.wordmap .hub{grid-column:1/-1;text-align:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;background:var(--primary);color:#fff;border-radius:14px;padding:10px}
+.wordmap .cluster{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.wordmap .cluster b{display:block;color:var(--primary-dark);margin-bottom:4px}
+.colloc{border:2px solid var(--accent);border-radius:14px;padding:12px 16px;margin:16px 0;background:var(--surface)}
+.colloc h4{margin:.1em 0 .4em}
+.colloc ul{margin:0;padding-left:1.1em}
+.num-grid,.abc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:12px 0}
+.tile{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.tile:hover{border-color:var(--primary);background:var(--tint)}
+.tile b{display:block;font-size:1.25rem;color:var(--primary-dark);line-height:1.2}
+.tile span{font-size:13.5px}
+.tile.foreign{border-style:dashed}
+
+/* ===== Vocabulary entries ===== */
+.vocab-group h4{margin-bottom:.2em}
+.vocab-list{display:grid;gap:8px;margin:8px 0 16px}
+.vocab-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2px 14px}
+.vocab-item .w{font-weight:700;color:var(--primary-dark);font-size:1.05rem}
+.vocab-item .pos{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-left:4px}
+.vocab-item .en{text-align:right}
+.vocab-item .ex{grid-column:1/-1;font-size:14.5px;color:var(--muted);font-style:italic}
+
+/* ===== Flashcards ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.flashcard{min-height:92px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;padding:10px;font:inherit;color:var(--ink);display:grid;place-items:center;text-align:center}
+.flashcard .back{display:none;color:var(--primary-dark);font-weight:600}
+.flashcard .front{font-weight:700;font-size:1.05rem}
+.flashcard.flipped{background:var(--tint);border-color:var(--primary)}
+.flashcard.flipped .front{display:none}.flashcard.flipped .back{display:block}
+
+/* ===== Exercises ===== */
+.exercise{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.ex-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.ex-head h4{margin:0;font-size:1.08rem}
+.tag{font:700 11.5px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:2px 9px;background:var(--tint);color:var(--primary-dark)}
+.tag.free{background:var(--hl3);color:#1f3b1f}
+.instr{margin:4px 0 8px}
+.ex-items{padding-left:1.4em;margin:8px 0}
+.ex-items li{margin:9px 0}
+.blank{font:inherit;font-size:16px;color:var(--ink);border:0;border-bottom:2px solid var(--primary);background:var(--tint);padding:1px 6px;width:8.5em;max-width:100%;border-radius:5px 5px 0 0}
+.blank.s{width:5em}.blank.w{width:15em}.blank.full{width:100%;display:block;margin-top:4px}
+.blank:focus{outline:2px solid var(--accent);outline-offset:1px}
+.blank.ok{border-color:var(--ok);background:var(--ok-bg)}
+.blank.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank.near{border-color:var(--near);background:var(--near-bg)}
+.blank.revealed{border-style:dashed}
+.ex-fb{font-weight:600;min-height:1.2em;margin:6px 0 0}
+.ex-fb.good{color:var(--ok)}.ex-fb.meh{color:var(--near)}
+.mcq{border-top:1px dashed var(--line);padding:10px 0}
+.mcq:first-of-type{border-top:0}
+.mcq .q{margin:0 0 6px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--primary)}
+.opts button.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);animation:shake .3s}
+.mcq .fb{font-size:14.5px;margin:6px 0 0;color:var(--ok)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;min-height:44px}
+.match button.sel{border-color:var(--accent);background:var(--near-bg);font-weight:600}
+.match button.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);cursor:default}
+.match button.no{animation:shake .3s;border-color:var(--bad)}
+.sorter .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;min-height:20px}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip.sel{border-color:var(--accent);background:var(--near-bg);font-weight:600}
+.chip.placed{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);cursor:default}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.bucket{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:90px;cursor:pointer;background:var(--bg)}
+.bucket h5{margin:0 0 6px;font:700 14px 'Inter',sans-serif;color:var(--primary-dark)}
+.bucket .drop{display:flex;flex-wrap:wrap;gap:6px}
+.bucket.no{border-color:var(--bad);animation:shake .3s}
+textarea.free{width:100%;min-height:120px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.saved-note{font-size:12.5px;color:var(--muted)}
+.hint{margin-top:8px}
+.hint summary{cursor:pointer;font-weight:600;color:var(--primary-dark);font-size:14.5px}
+details.reveal{background:var(--tint);border-radius:10px;padding:6px 12px;margin:8px 0}
+details.reveal summary{cursor:pointer;font-weight:600;color:var(--primary-dark)}
+
+/* ===== Noticing ===== */
+.notice-list{counter-reset:nq;list-style:none;padding:0}
+.notice-list>li{counter-increment:nq;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 54px;margin:12px 0;position:relative}
+.notice-list>li::before{content:counter(nq);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* ===== Speaking ===== */
+.task{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:18px 0;border-top:5px solid var(--primary)}
+.task h3{margin:.1em 0 .3em;font-size:1.2rem}
+.task-meta{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0}
+.task-meta dt{font-weight:700;color:var(--primary-dark);font-size:14.5px}
+.task-meta dd{margin:0}
+.role-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:10px 0}
+.role{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.role b{color:var(--primary-dark)}
+.timer{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border-radius:12px;padding:6px 10px;margin:6px 0;flex-wrap:wrap}
+.t-display{font:700 1.4rem 'Inter',monospace;min-width:3.2em;text-align:center;color:var(--primary-dark)}
+.timer.done .t-display{color:var(--bad)}
+.timer.running .t-display{color:var(--ok)}
+
+/* ===== Tips / Resources / Explore ===== */
+.tips{display:grid;gap:12px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;border-left:5px solid var(--accent)}
+.tip h4{margin:.1em 0 .3em;font-family:'Inter',sans-serif;font-size:1.02rem}
+.resource{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}
+.resource .platform{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.resource h4{margin:.1em 0 .3em}
+.explore-list{list-style:none;padding:0;counter-reset:ex}
+.explore-list>li{counter-increment:ex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 56px;margin:10px 0;position:relative}
+.explore-list>li::before{content:"🧭";position:absolute;left:16px;top:12px;font-size:22px}
+
+/* ===== Summary ===== */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;margin:14px 0}
+.sum-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;border-top:6px solid var(--primary)}
+.sum-card.c2{border-top-color:var(--accent)}.sum-card.c3{border-top-color:var(--hl2)}.sum-card.c4{border-top-color:var(--primary-dark)}
+.sum-card h4{margin:.1em 0 .4em;font-family:'Inter',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:.04em}
+.sum-card ul{margin:0;padding-left:1.1em}
+.selfcheck{list-style:none;padding:0}
+.selfcheck li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.sc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sc-btn{font:inherit;font-size:13.5px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
+.sc-btn.on[data-v="yes"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.sc-btn.on[data-v="almost"]{background:var(--near-bg);border-color:var(--near);color:var(--near);font-weight:700}
+.sc-btn.on[data-v="no"]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);font-weight:700}
+.checklist{list-style:none;padding:0}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{width:20px;height:20px;margin-top:4px;accent-color:var(--primary);flex-shrink:0}
+.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+/* ===== Answer key ===== */
+.answer-key details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0}
+.answer-key summary{cursor:pointer;font-weight:700;color:var(--primary-dark)}
+.answer-key ol{padding-left:1.3em}
+.answer-key .note{color:var(--muted);font-size:14.5px}
+
+/* ===== Farsi notes (same style in every lesson) ===== */
+.farsi-note{direction:rtl;text-align:right;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:15.5px;line-height:1.95;background:#EDF6F1;color:#1C2B25;border-right:4px solid #2F7D63;border-radius:10px;padding:9px 14px;margin:10px 0 14px}
+.farsi-note .fa-label{display:inline-block;font-size:11.5px;font-weight:700;background:#2F7D63;color:#fff;border-radius:999px;padding:0 9px;margin-left:8px;line-height:1.9;vertical-align:1px}
+.farsi-note p{margin:0;display:inline}
+.farsi-note bdi{font-family:'Inter',sans-serif;font-weight:600;color:#14532D}
+li .farsi-note,td .farsi-note{margin:6px 0 4px}
+body.fa-hidden .farsi-note{display:none}
+
+/* ===== Back to top ===== */
+.back-to-top{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--primary-dark);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:900}
+.back-to-top.show{opacity:1;pointer-events:auto}
+
+/* ===== Responsive ===== */
+@media (max-width:620px){
+  body{font-size:16px}
+  .toc ol{columns:1}
+  .two-doors{grid-template-columns:1fr}
+  .vocab-item{grid-template-columns:1fr}
+  .vocab-item .en{text-align:left}
+  .err-row{grid-template-columns:1fr}
+  .task-meta{grid-template-columns:1fr}
+  .task-meta dd{margin-bottom:6px}
+  .match{gap:8px}
+  .nav-title{font-size:13.5px}
+  .timeline{font-size:12px}
+}
+@media print{.top-nav,.progress-bar,.nav-menu,.back-to-top{display:none}body{padding-top:0}.section-title{position:static}}
+</style>
+</head>
+<body data-lesson="nuovo-espresso-lesson-04-tempo-libero">
+<div class="progress-bar" id="progressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<nav class="top-nav" aria-label="Lesson navigation">
+  <button class="nav-btn" id="menuBtn" aria-expanded="false" aria-controls="navMenu" aria-label="Open section menu">☰</button>
+  <div class="nav-title">Lezione 4 · Tempo libero</div>
+  <span class="score-badge" id="scoreBadge" title="Exercises solved">✓ 0/0</span>
+  <button class="nav-btn fa-btn" id="faBtn" aria-pressed="true" title="Show / hide Farsi notes">فا</button>
+</nav>
+<div class="nav-menu" id="navMenu"><div class="nav-menu-inner">
+<a href="#story">1 · La storia — The Story</a>
+<a href="#noticing">2 · Noticing — Nota bene</a>
+<a href="#grammar">3 · Grammatica in contesto</a>
+<a href="#vocab">4 · Vocabolario in contesto</a>
+<a href="#practice-grammar">5 · Pratica — Grammatica</a>
+<a href="#practice-vocab">6 · Pratica — Vocabolario</a>
+<a href="#speaking">7 · Parlare — Speaking</a>
+<a href="#tips">8 · Consigli — Tips</a>
+<a href="#listening">9 · Ascoltare &amp; guardare</a>
+<a href="#explore">10 · Explore More</a>
+<a href="#summary">11 · Riepilogo — Summary</a>
+<a href="#answers">12 · Soluzioni — Answer Key</a>
+</div></div>
+<main class="page">
+<!-- SECTION: Page Header -->
+<header class="lesson-header" id="top">
+  <div class="meta-row">
+    <span class="pill">Lezione 4</span>
+    <span class="pill">Nuovo Espresso 1 · Lezione 4</span>
+    <span class="pill">Livello A1</span>
+  </div>
+  <h1>Tempo libero</h1>
+  <p class="en-title">Free time: hobbies, likes and dislikes, how often, and what time</p>
+  <div class="cast">
+    <span>🎨 Darya — plays the tar</span>
+    <span>💻 Luca — loves theatre</span>
+    <span>📚 Sara</span>
+    <span>⚙️ Thomas — jazz fan</span>
+    <span>☀️ Ana — volleyball</span>
+  </div>
+</header>
+
+<div class="howto">
+  <strong>Last lesson:</strong> breakfast at the bar and a dinner in a trattoria. <strong>This lesson:</strong> a Sunday tandem in the park, a group chat to plan Friday night, and a race against the clock. As always: meaning → noticing → rules → practice → speaking.
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>این درس درباره‌ی اوقات فراغته: یه جلسه‌ی تاندم یکشنبه تو پارک، یه چت گروهی برای برنامه‌ی جمعه‌شب، و یه دویدن برای رسیدن سر ساعت. روش مثل همیشه‌ست: معنی، توجه، قانون، تمرین، صحبت.</p></div>
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+  <h2>Indice · Contents</h2>
+  <ol>
+    <li><a href="#story">La storia · The Story</a></li>
+    <li><a href="#noticing">Noticing · Nota bene</a></li>
+    <li><a href="#grammar">Grammatica in contesto</a>
+      <ul>
+        <li><a href="#g1">Mi piace / mi piacciono</a></li>
+        <li><a href="#g2">Andare, uscire, -ire &amp; -isc-</a></li>
+        <li><a href="#g3">Sempre, spesso, non… mai + i giorni</a></li>
+      </ul>
+    </li>
+    <li><a href="#vocab">Vocabolario in contesto</a></li>
+    <li><a href="#practice-grammar">Pratica · Grammatica</a></li>
+    <li><a href="#practice-vocab">Pratica · Vocabolario</a></li>
+    <li><a href="#speaking">Parlare · Speaking</a></li>
+    <li><a href="#tips">Consigli · Tips</a></li>
+    <li><a href="#listening">Ascoltare &amp; guardare</a></li>
+    <li><a href="#explore">Explore More</a></li>
+    <li><a href="#summary">Riepilogo · Summary</a></li>
+    <li><a href="#answers">Soluzioni · Answer Key</a></li>
+  </ol>
+</nav>
+
+<!-- SECTION: The Context — The Story -->
+<section class="lesson-section" id="story" data-title="1 · La storia — The Story">
+  <h2 class="section-title"><span class="num">1</span> La storia: Il weekend di Darya</h2>
+
+  <div class="warmup">
+    <strong>Before you read 🤔</strong> What do you do in a typical free evening? What do you <em>never</em> do? In your language, when you say you like something, is "I" the subject, or is the <em>thing</em> the subject? (Think of Persian «از … خوشم میاد».)
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>قبل از خوندن: تو وقت آزادت معمولاً چیکار می‌کنی؟ چه کاری رو <strong>هیچ‌وقت</strong> نمی‌کنی؟ به جمله‌ی «از فیلم خوشم میاد» فکر کن: تو فارسی «من» فاعل نیست. ایتالیایی هم دقیقاً همین‌طوره!</p></div>
+  </div>
+
+  <p><strong>The situation:</strong> Darya has been in Bologna for a month. On Sunday morning she meets Luca for their weekly tandem at the Giardini Margherita, Bologna's big park. On Wednesday the group chat comes alive: what are we doing on Friday? And on Friday night Darya is late…</p>
+
+  <div class="story-tools">
+    <button class="btn hl-toggle" data-target="storyBox">🖍️ Evidenzia: OFF</button>
+    <button class="btn rate-toggle">🐢 Lento (OFF)</button>
+    <button class="btn stop-audio">⏹ Stop audio</button>
+  </div>
+  <div class="legend">
+    <span><span class="g1">giallo</span> = piacere</span>
+    <span><span class="g2">sottolineato</span> = andare / uscire / -ire verbs</span>
+    <span><span class="g3">verde</span> = how often + days</span>
+    <span><span class="vv">grassetto</span> = time</span>
+  </div>
+
+  <div class="story hl-off" id="storyBox">
+    <div class="scene" id="scene1">
+      <div class="scene-head"><h3>Scena 1 · Tandem ai Giardini Margherita</h3><button class="btn say-scene" data-target="scene1">▶ Ascolta la scena</button></div>
+      <p class="scene-setting">Sunday, 10.30 a.m. A bench by the pond. Joggers, dogs, families with bikes.</p>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it">Allora, Darya: che cosa fai nel tempo libero?</span> <button class="say" data-say="Allora, Darya: che cosa fai nel tempo libero?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Mah… <span class="g1">mi piace</span> molto leggere. E <span class="g1">mi piacciono</span> i film, italiani e iraniani. E a te?</span> <button class="say" data-say="Mah, mi piace molto leggere. E mi piacciono i film, italiani e iraniani. E a te?">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it"><span class="g1">Anche a me</span> piace leggere! Ma i film… <span class="g1">a me non piacciono</span> molto. <span class="g2">Preferisco</span> il teatro.</span> <button class="say" data-say="Anche a me piace leggere! Ma i film, a me non piacciono molto. Preferisco il teatro.">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Il teatro? Io <span class="g3">non</span> <span class="g2">vado</span> <span class="g3">mai</span> a teatro: il mio italiano non è abbastanza buono!</span> <button class="say" data-say="Il teatro? Io non vado mai a teatro: il mio italiano non è abbastanza buono!">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it">Ma dai! E la musica? <span class="g1">Ti piace</span>?</span> <button class="say" data-say="Ma dai! E la musica? Ti piace?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Sì, tantissimo! Suono il tar, uno strumento persiano.</span> <button class="say" data-say="Sì, tantissimo! Suono il tar, uno strumento persiano.">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it">Che bello! E quando suoni?</span> <button class="say" data-say="Che bello! E quando suoni?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it"><span class="g3">Di solito</span> la sera, quando <span class="g2">finisco</span> di lavorare. E <span class="g3">la domenica</span> mattina faccio yoga qui al parco.</span> <button class="say" data-say="Di solito la sera, quando finisco di lavorare. E la domenica mattina faccio yoga qui al parco.">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it">Io invece <span class="g3">la domenica</span> <span class="g2">dormo</span> fino a tardi.</span> <button class="say" data-say="Io invece la domenica dormo fino a tardi.">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Perché?</span> <button class="say" data-say="Perché?">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it">Perché <span class="g3">il sabato</span> <span class="g2">esco</span> <span class="g3">sempre</span> con gli amici e torno a casa alle tre di notte! 😅 <span class="g1">Ti piace</span> ballare?</span> <button class="say" data-say="Perché il sabato esco sempre con gli amici e torno a casa alle tre di notte! Ti piace ballare?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Sì, ma <span class="g3">qualche volta</span>, non <span class="g3">spesso</span>. Le discoteche <span class="g1">non mi piacciono</span>: c'è troppo rumore!</span> <button class="say" data-say="Sì, ma qualche volta, non spesso. Le discoteche non mi piacciono: c'è troppo rumore!">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca</span><span class="line-it"><span class="g1">Neanche a me!</span> Io <span class="g2">vado</span> nei piccoli locali con la musica dal vivo.</span> <button class="say" data-say="Neanche a me! Io vado nei piccoli locali con la musica dal vivo.">🔊</button></div></div>
+      <p class="gloss">nel tempo libero = in your free time · mah = well… · abbastanza = enough · ma dai! = come on! · suono = I play (an instrument) · invece = instead, on the other hand · fino a tardi = until late · torno = I come back · ballare = to dance · troppo rumore = too much noise · i locali = venues, bars · dal vivo = live</p>
+    </div>
+
+    <div class="scene" id="scene2">
+      <div class="scene-head"><h3>Scena 2 · Chat di gruppo: "Tandem Bologna 🇮🇹"</h3><button class="btn say-scene" data-target="scene2">▶ Ascolta la chat</button></div>
+      <p class="scene-setting">Wednesday, 6.12 p.m. Five phones buzz.</p>
+      <div class="line"><div class="avatar" style="background:#A13A2A">SF</div><div class="bubble"><span class="who">Sara · 18:12</span><span class="line-it">Ragazzi, venerdì sera <span class="g2">usciamo</span>? 🍻</span> <button class="say" data-say="Ragazzi, venerdì sera usciamo?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#2F6A8F">TW</div><div class="bubble"><span class="who">Thomas · 18:13</span><span class="line-it">Sì! Dove <span class="g2">andiamo</span>?</span> <button class="say" data-say="Sì! Dove andiamo?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#B5651D">AM</div><div class="bubble"><span class="who">Ana · 18:15</span><span class="line-it">Al cinema? C'è un film italiano nuovo al cinema Lumière.</span> <button class="say" data-say="Al cinema? C'è un film italiano nuovo al cinema Lumière.">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#2F6A8F">TW</div><div class="bubble"><span class="who">Thomas · 18:16</span><span class="line-it">Mmm, il cinema <span class="g1">non mi piace</span> molto… Perché non <span class="g2">andiamo</span> al concerto jazz in piazza Santo Stefano? 🎷</span> <button class="say" data-say="Il cinema non mi piace molto. Perché non andiamo al concerto jazz in piazza Santo Stefano?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#A13A2A">SF</div><div class="bubble"><span class="who">Sara · 18:17</span><span class="line-it">Il jazz? <span class="g1">A me piace</span> tantissimo! A che ora è?</span> <button class="say" data-say="Il jazz? A me piace tantissimo! A che ora è?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#2F6A8F">TW</div><div class="bubble"><span class="who">Thomas · 18:18</span><span class="line-it">Comincia <span class="vv">alle nove e mezza</span>.</span> <button class="say" data-say="Comincia alle nove e mezza.">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya · 18:20</span><span class="line-it">Il venerdì <span class="g2">finisco</span> di lavorare <span class="vv">alle sette</span>, poi <span class="g2">vado</span> a casa. Per me va bene! 👍</span> <button class="say" data-say="Il venerdì finisco di lavorare alle sette, poi vado a casa. Per me va bene!">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#B5651D">AM</div><div class="bubble"><span class="who">Ana · 18:22</span><span class="line-it">Io <span class="g3">il venerdì</span> gioco a pallavolo fino <span class="vv">alle nove</span>. Arrivo <span class="vv">alle dieci meno un quarto</span>, ok?</span> <button class="say" data-say="Io il venerdì gioco a pallavolo fino alle nove. Arrivo alle dieci meno un quarto, ok?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#1F6560">LR</div><div class="bubble"><span class="who">Luca · 18:30</span><span class="line-it">Io venerdì lavoro, mi dispiace 😢 Ma voi <span class="g2">uscite</span> anche sabato? Il sabato <span class="g3">sempre</span>, no? 😄</span> <button class="say" data-say="Io venerdì lavoro, mi dispiace. Ma voi uscite anche sabato? Il sabato sempre, no?">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#A13A2A">SF</div><div class="bubble"><span class="who">Sara · 18:31</span><span class="line-it">Allora: venerdì, <span class="vv">alle nove e un quarto</span>, davanti alla fontana del Nettuno. A venerdì! 😘</span> <button class="say" data-say="Allora: venerdì, alle nove e un quarto, davanti alla fontana del Nettuno. A venerdì!">🔊</button></div></div>
+      <p class="gloss">perché non andiamo…? = why don't we go…? · comincia = it starts · va bene = it's fine · fino alle nove = until nine · arrivo = I arrive · davanti a = in front of · la fontana del Nettuno = the Neptune fountain, a classic meeting point in Bologna</p>
+    </div>
+
+    <div class="scene" id="scene3">
+      <div class="scene-head"><h3>Scena 3 · Venerdì sera: in ritardo!</h3><button class="btn say-scene" data-target="scene3">▶ Ascolta la scena</button></div>
+      <p class="scene-setting">Friday evening. Darya's phone battery is dead. She stops a man on via Rizzoli.</p>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Scusi, <span class="vv">che ore sono</span>?</span> <button class="say" data-say="Scusi, che ore sono?">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#666">👨</div><div class="bubble"><span class="who">Un signore</span><span class="line-it"><span class="vv">Sono le nove e venti</span>.</span> <button class="say" data-say="Sono le nove e venti.">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Le nove e venti?! Oh no, sono in ritardo! Grazie!</span> <button class="say" data-say="Le nove e venti? Oh no, sono in ritardo! Grazie!">🔊</button></div></div>
+      <div class="line right"><div class="avatar" style="background:#666">👨</div><div class="bubble"><span class="who">Un signore</span><span class="line-it">Prego! Buona serata!</span> <button class="say" data-say="Prego! Buona serata!">🔊</button></div></div>
+      <p class="scene-setting">9.24 p.m., at the Neptune fountain.</p>
+      <div class="line right"><div class="avatar" style="background:#A13A2A">SF</div><div class="bubble"><span class="who">Sara</span><span class="line-it">Darya! Finalmente! Tu <span class="g3">non</span> sei <span class="g3">mai</span> in ritardo!</span> <button class="say" data-say="Darya! Finalmente! Tu non sei mai in ritardo!">🔊</button></div></div>
+      <div class="line"><div class="avatar" style="background:#7A3E9D">DK</div><div class="bubble"><span class="who">Darya</span><span class="line-it">Scusate! Il telefono è morto… Andiamo, il concerto comincia <span class="vv">alle nove e mezza</span>!</span> <button class="say" data-say="Scusate! Il telefono è morto. Andiamo, il concerto comincia alle nove e mezza!">🔊</button></div></div>
+      <p class="gloss">in ritardo = late · finalmente = at last · il telefono è morto = my phone is dead · scusate = sorry (to a group)</p>
+    </div>
+
+    <div class="post">
+      <div class="post-head"><div class="avatar" style="background:#7A3E9D">DK</div><div><b>Diario di Darya · in italiano</b><span class="small muted">Sabato mattina</span></div></div>
+      <p class="line-it">Il concerto è fantastico! <span class="g1">Mi piace</span> molto il jazz italiano. Thomas e Sara ballano, Ana arriva <span class="vv">alle dieci</span>, come <span class="g3">sempre</span> un po' in ritardo. 😄 Gli amici italiani <span class="g2">escono</span> <span class="g3">spesso</span> e <span class="g2">vanno</span> a letto tardi; io <span class="g3">di solito</span> <span class="g2">vado</span> a letto <span class="vv">alle undici</span>. Ma il weekend è diverso! <span class="g1">Mi piacciono</span> le serate a Bologna, e <span class="g1">mi piace</span> uscire con questi ragazzi. 💛</p>
+      <button class="say" data-say="Il concerto è fantastico! Mi piace molto il jazz italiano. Thomas e Sara ballano, Ana arriva alle dieci, come sempre un po' in ritardo. Gli amici italiani escono spesso e vanno a letto tardi; io di solito vado a letto alle undici. Ma il weekend è diverso! Mi piacciono le serate a Bologna, e mi piace uscire con questi ragazzi.">🔊 Ascolta il diario</button>
+      <p class="gloss">vanno a letto = they go to bed · diverso = different · le serate = evenings (out)</p>
+    </div>
+  </div>
+
+  <details class="reveal">
+    <summary>✔ Did you understand? (quick gist check)</summary>
+    <p>1) Darya likes reading and films, plays the tar and does yoga on Sundays. 2) Luca prefers theatre and sleeps late on Sundays. 3) They choose a jazz concert at 9.30, meeting at 9.15 at the Neptune fountain. 4) Ana plays volleyball and arrives at 9.45; Luca works. 5) Darya is late because her phone is dead.</p>
+  </details>
+</section>
+
+<!-- SECTION: Noticing Phase -->
+<section class="lesson-section" id="noticing" data-title="2 · Noticing — Nota bene">
+  <h2 class="section-title"><span class="num">2</span> Noticing · Nota bene</h2>
+  <p>Highlights <strong>ON</strong> (🖍️). Answer first, then open the hint.</p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>رنگ‌ها رو روشن کن. اول خودت جواب بده، بعد راهنما رو باز کن.</p></div>
+  <ol class="notice-list">
+    <li><strong>What do you notice about</strong> <em>mi piace leggere</em> vs <em>mi piacciono i film</em>? What decides <em>piace</em> or <em>piacciono</em>: the person who likes, or the thing liked?
+      <details class="hint"><summary>💡 Hint</summary><p>The <strong>thing</strong> decides. One thing or an activity → <em>piace</em>. Plural things → <em>piacciono</em>. Literally "films are pleasing to me".</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>چیزی که دوستش داریم فعل رو تعیین می‌کنه، نه آدم: یه چیز یا یه کار ← <bdi>piace</bdi>، چند چیز ← <bdi>piacciono</bdi>. درست مثل فارسی: «فیلم‌ها به من خوش میان».</p></div></details></li>
+    <li><strong>Can you find</strong> three ways to react to someone's taste? Luca says <em>Anche a me</em>, <em>Neanche a me</em>… When do you use each?
+      <details class="hint"><summary>💡 Hint</summary><p><em>Anche a me</em> = me too (agreeing with a positive). <em>Neanche a me</em> = me neither (agreeing with a negative).</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p><bdi>Anche a me</bdi> = «منم همین‌طور» (موافقت با جمله‌ی مثبت). <bdi>Neanche a me</bdi> = «منم نه» (موافقت با جمله‌ی منفی).</p></div></details></li>
+    <li><strong>Underlined verbs:</strong> <em>vado, andiamo, vanno · esco, usciamo, escono · finisco, preferisco</em>. Which ones look "regular"? Which change their stem?
+      <details class="hint"><summary>💡 Hint</summary><p><em>andare</em>: vad- / and- / van-. <em>uscire</em>: esc- / usc-. <em>finire, preferire</em> add <strong>-isc-</strong> in some persons.</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p><bdi>andare</bdi> و <bdi>uscire</bdi> بی‌قاعده‌ان و ریشه‌شون عوض می‌شه. <bdi>finire</bdi> و <bdi>preferire</bdi> تو بعضی شخص‌ها یه <bdi>-isc-</bdi> اضافه می‌گیرن.</p></div></details></li>
+    <li><strong>Green words:</strong> <em>non vado mai</em>, <em>esco sempre</em>, <em>la domenica</em>, <em>il sabato</em>. Where do <em>sempre</em> and <em>mai</em> sit? And what's the difference between <em>il venerdì</em> (Ana) and <em>venerdì</em> (Sara)?
+      <details class="hint"><summary>💡 Hint</summary><p>Adverbs go <strong>after</strong> the verb; <em>mai</em> needs <em>non</em> before the verb. <em>il venerdì</em> = every Friday; <em>venerdì</em> = this Friday.</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>قیدهای تکرار بعد از فعل میان. <bdi>mai</bdi> (هیچ‌وقت) به <bdi>non</bdi> قبل از فعل نیاز داره: <bdi>non vado mai</bdi>، یعنی «هیچ‌وقت نمی‌رم» (مثل فارسی، دوبار منفی!). <bdi>il venerdì</bdi> = جمعه‌ها (هر جمعه)، ولی <bdi>venerdì</bdi> = همین جمعه.</p></div></details></li>
+    <li><strong>Time:</strong> Darya asks <em>Che ore sono?</em> and the man answers <em>Sono le nove e venti</em>. But "at nine thirty" is <em>alle nove e mezza</em>. What's the difference between <em>sono le…</em> and <em>alle…</em>?
+      <details class="hint"><summary>💡 Hint</summary><p><em>Sono le…</em> = it's (now). <em>Alle…</em> = at (a time something happens).</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p><bdi>Sono le nove</bdi> = «الان ساعت نهه». <bdi>alle nove</bdi> = «ساعت نه» (زمانِ یه اتفاق).</p></div></details></li>
+  </ol>
+</section>
+
+<!-- SECTION: Grammar in Context -->
+<section class="lesson-section" id="grammar" data-title="3 · Grammatica in contesto">
+  <h2 class="section-title"><span class="num">3</span> Grammatica in contesto</h2>
+
+  <h3 class="sub-title" id="g1">3.1 · Mi piace / mi piacciono: liking things</h3>
+  <div class="context-ref">"<span class="g1">Mi piace</span> molto leggere." · "<span class="g1">Mi piacciono</span> i film." · "La musica? <span class="g1">Ti piace</span>?" · "Il cinema <span class="g1">non mi piace</span>." · "<span class="g1">Anche a me</span>… <span class="g1">Neanche a me!</span>"</div>
+  <p>In Italian, the thing you like is the <strong>subject</strong>; the person is "to me / to you". So the verb agrees with the thing.</p>
+  <div class="table-wrap"><table class="wide">
+    <thead><tr><th>To whom?</th><th>Short form</th><th>Stressed form</th><th>+ one thing / activity</th><th>+ plural things</th></tr></thead>
+    <tbody>
+      <tr><td>to me</td><td><strong>mi</strong></td><td>a me</td><td>mi <strong>piace</strong> il jazz / leggere</td><td>mi <strong>piacciono</strong> i film</td></tr>
+      <tr><td>to you (tu)</td><td><strong>ti</strong></td><td>a te</td><td>ti piace la musica?</td><td>ti piacciono le serie?</td></tr>
+      <tr><td>to him</td><td><strong>gli</strong></td><td>a lui</td><td>gli piace il teatro</td><td>gli piacciono i concerti</td></tr>
+      <tr><td>to her</td><td><strong>le</strong></td><td>a lei</td><td>le piace ballare</td><td>le piacciono le discoteche</td></tr>
+      <tr><td>to you (Lei)</td><td><strong>Le</strong></td><td>a Lei</td><td>Le piace Bologna?</td><td>Le piacciono i tortellini?</td></tr>
+    </tbody></table></div>
+  <p><strong>IPA:</strong> piace <span class="ipa">/ˈpjatʃe/</span> · piacciono <span class="ipa">/ˈpjattʃono/</span> (stress on the first syllable!).</p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>ساختار <bdi>piacere</bdi> دقیقاً مثل «خوش آمدن» فارسیه: «از جاز <strong>خوشم میاد</strong>» = <bdi>Mi piace il jazz</bdi>. چیزی که دوست داری فاعله، پس اگه جمعه می‌شه <bdi>piacciono</bdi>. «من» هم می‌شه <bdi>mi</bdi> (به من)، نه <bdi>io</bdi>. برای فعل‌ها (خوندن، رقصیدن) همیشه <bdi>piace</bdi>.</p></div>
+
+  <h4>Visual: agreeing and disagreeing</h4>
+  <div class="two-doors">
+    <div class="door" style="border-color:var(--ok)"><h4>Someone says: "Mi piace il jazz." 👍</h4><p>Agree → <strong>Anche a me!</strong> (me too)<br>Disagree → <strong>A me no.</strong> (not me)</p></div>
+    <div class="door" style="border-color:var(--bad)"><h4>Someone says: "Non mi piace il cinema." 👎</h4><p>Agree → <strong>Neanche a me!</strong> (me neither)<br>Disagree → <strong>A me sì!</strong> (I do!)</p></div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>جمله مثبت بود: موافقی ← <bdi>Anche a me</bdi>، مخالفی ← <bdi>A me no</bdi>. جمله منفی بود: موافقی ← <bdi>Neanche a me</bdi>، مخالفی ← <bdi>A me sì</bdi>. چون فعل <bdi>piacere</bdi> هست، باید <bdi>a me</bdi> بگی، نه <bdi>anch'io</bdi>.</p></div>
+
+  <div class="errors">
+    <h4>⚠️ Common errors</h4>
+    <div class="err-row"><span class="x">Io piace leggere.</span><span class="v">Mi piace leggere.</span><span class="why">The person is "to me" (mi), not the subject.</span></div>
+    <div class="err-row"><span class="x">Mi piace i film.</span><span class="v">Mi piacciono i film.</span><span class="why">Plural thing → piacciono.</span></div>
+    <div class="err-row"><span class="x">Mi piacciono leggere e ballare.</span><span class="v">Mi piace leggere e ballare.</span><span class="why">Activities (infinitives) are always singular → piace.</span></div>
+    <div class="err-row"><span class="x">"Mi piace il jazz." – "Anch'io!"</span><span class="v">"Anche a me!"</span><span class="why">The reply mirrors "a me", because nobody said "io".</span></div>
+    <div class="err-row"><span class="x">Gli piace (about Sara)</span><span class="v">Le piace</span><span class="why">gli = to him · le = to her.</span></div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>چون فارسی هم «خوشم میاد» داره، منطقش برات آسونه. فقط حواست باشه برای کارها (مصدرها) همیشه <bdi>piace</bdi> بگی، حتی اگه دو تا کار باشه، و <bdi>gli</bdi> (به او، مرد) و <bdi>le</bdi> (به او، زن) رو قاطی نکنی. (فارسی برای «او» جنسیت نداره!)</p></div>
+
+  <h3 class="sub-title" id="g2">3.2 · Andare, uscire &amp; verbs in -ire (with -isc-)</h3>
+  <div class="context-ref">"Non <span class="g2">vado</span> mai a teatro." · "Dove <span class="g2">andiamo</span>?" · "Il sabato <span class="g2">esco</span> sempre." · "Voi <span class="g2">uscite</span> anche sabato?" · "<span class="g2">Finisco</span> di lavorare alle sette." · "<span class="g2">Preferisco</span> il teatro." · "La domenica <span class="g2">dormo</span>."</div>
+  <p>Going out means using two very irregular verbs, plus a sub-group of <em>-ire</em> verbs that add <strong>-isc-</strong>.</p>
+  <div class="table-wrap"><table class="wide">
+    <thead><tr><th>Person</th><th>andare</th><th>uscire</th><th>dormire (regular)</th><th>finire (-isc-)</th></tr></thead>
+    <tbody>
+      <tr><td>io</td><td><strong>vado</strong></td><td><strong>esco</strong> <span class="ipa">/ˈɛsko/</span></td><td>dormo</td><td>fin<strong>isc</strong>o <span class="ipa">/fiˈnisko/</span></td></tr>
+      <tr><td>tu</td><td><strong>vai</strong></td><td><strong>esci</strong> <span class="ipa">/ˈɛʃʃi/</span></td><td>dormi</td><td>fin<strong>isc</strong>i <span class="ipa">/fiˈniʃʃi/</span></td></tr>
+      <tr><td>lui / lei / Lei</td><td><strong>va</strong></td><td><strong>esce</strong> <span class="ipa">/ˈɛʃʃe/</span></td><td>dorme</td><td>fin<strong>isc</strong>e</td></tr>
+      <tr><td>noi</td><td>andiamo</td><td>usciamo</td><td>dormiamo</td><td>finiamo</td></tr>
+      <tr><td>voi</td><td>andate</td><td>uscite</td><td>dormite</td><td>finite</td></tr>
+      <tr><td>loro</td><td><strong>vanno</strong></td><td><strong>escono</strong> <span class="ipa">/ˈɛskono/</span></td><td>dormono</td><td>fin<strong>isc</strong>ono <span class="ipa">/fiˈniskono/</span></td></tr>
+    </tbody></table></div>
+  <p class="small"><strong>-isc- verbs</strong> like <em>finire</em>: <em>preferire</em> (prefer), <em>capire</em> (understand), <em>pulire</em> (clean). Regular like <em>dormire</em>: <em>partire, aprire, sentire, offrire</em>. The dictionary tells you which.</p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p><bdi>andare</bdi> (رفتن) و <bdi>uscire</bdi> (بیرون رفتن) بی‌قاعده‌ان و باید حفظ بشن. بعضی فعل‌های <bdi>-ire</bdi> (مثل <bdi>finire</bdi>، <bdi>preferire</bdi>، <bdi>capire</bdi>) برای من، تو، او و آن‌ها یه <bdi>-isc-</bdi> اضافه می‌گیرن. برای «ما» و «شما» عادی‌ان.</p></div>
+
+  <h4>Visual: the "boot" pattern 👢</h4>
+  <p>Draw a boot around the forms that change. Both <em>uscire</em> and <em>finire</em> change in the <strong>same four persons</strong>; <em>noi</em> and <em>voi</em> stay "normal".</p>
+  <div class="timeline">
+    <div style="background:var(--hl1);flex:1">io · tu · lui<br><strong>esc- / -isc-</strong></div>
+    <div style="background:var(--tint);flex:1">noi · voi<br><strong>usc- / fin-</strong> (normal)</div>
+    <div style="background:var(--hl1);flex:1">loro<br><strong>esc- / -isc-</strong></div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>الگوی «چکمه»: من، تو، او و آن‌ها شکل عوض‌شده دارن. ما و شما عادی‌ان. این الگو برای خیلی از فعل‌های بی‌قاعده تکرار می‌شه، پس الان یادش بگیر!</p></div>
+
+  <h4>Where are you going? andare + a / in / al</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Pattern</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>a</strong> + (no article)</td><td>a teatro · a casa · a letto · a ballare · a Bologna</td></tr>
+      <tr><td><strong>in</strong> + (no article)</td><td>in palestra · in piscina · in discoteca · in centro · in montagna</td></tr>
+      <tr><td><strong>al / alla</strong> (a + the)</td><td>al cinema · al concerto · al parco · al mare · alla festa</td></tr>
+    </tbody></table></div>
+  <p class="small muted">These are fixed habits, so learn them as chunks. (You'll study <em>al, alla, nel…</em> fully in Lesson 5.)</p>
+
+  <div class="errors">
+    <h4>⚠️ Common errors</h4>
+    <div class="err-row"><span class="x">Io ando / vo al cinema.</span><span class="v">Io vado al cinema.</span><span class="why">andare is irregular: vado.</span></div>
+    <div class="err-row"><span class="x">Io uscio stasera.</span><span class="v">Io esco stasera.</span><span class="why">The stem becomes esc-.</span></div>
+    <div class="err-row"><span class="x">Loro uscono.</span><span class="v">Loro escono.</span><span class="why">loro is inside the boot → esc-.</span></div>
+    <div class="err-row"><span class="x">Io fino alle sette.</span><span class="v">Io finisco alle sette.</span><span class="why">finire takes -isc-.</span></div>
+    <div class="err-row"><span class="x">Noi finiscemo.</span><span class="v">Noi finiamo.</span><span class="why">No -isc- in noi / voi.</span></div>
+    <div class="err-row"><span class="x">Vado al teatro / in cinema.</span><span class="v">Vado a teatro / al cinema.</span><span class="why">Fixed combinations.</span></div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>بیشترین اشتباه: <bdi>uscono</bdi> به جای <bdi>escono</bdi>، و <bdi>finiscemo</bdi> به جای <bdi>finiamo</bdi>. الگوی چکمه رو یادت باشه! و ترکیب‌هایی مثل <bdi>a teatro</bdi> / <bdi>al cinema</bdi> رو یکجا حفظ کن.</p></div>
+
+  <h3 class="sub-title" id="g3">3.3 · How often: sempre, spesso, non… mai + days of the week</h3>
+  <div class="context-ref">"Il sabato esco <span class="g3">sempre</span>." · "<span class="g3">Di solito</span> la sera…" · "<span class="g3">Qualche volta</span>, non <span class="g3">spesso</span>." · "<span class="g3">Non</span> vado <span class="g3">mai</span> a teatro." · "<span class="g3">La domenica</span> faccio yoga."</div>
+  <h4>Visual: the frequency spectrum</h4>
+  <div class="spectrum">
+    <div class="spectrum-ends"><span>100%</span><span>0%</span></div>
+    <div class="spectrum-bar" style="background:linear-gradient(90deg,#2E7D32,#9CCC65,#FFD54F,#FF8A65,#C62828)"></div>
+    <div class="spectrum-labels"><span><strong>sempre</strong><br><span class="small">always</span></span><span><strong>di solito</strong><br><span class="small">usually</span></span><span><strong>spesso</strong><br><span class="small">often</span></span><span><strong>qualche volta</strong><br><span class="small">sometimes</span></span><span><strong>raramente</strong><br><span class="small">rarely</span></span><span><strong>non… mai</strong><br><span class="small">never</span></span></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Position</th><th>Example</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>verb + <strong>sempre / spesso / raramente</strong></td><td>Esco <strong>spesso</strong>.</td><td>After the verb (not before, as in English).</td></tr>
+      <tr><td><strong>Di solito / Qualche volta</strong> + verb</td><td><strong>Di solito</strong> vado a letto alle undici.</td><td>These two can open the sentence.</td></tr>
+      <tr><td><strong>non</strong> + verb + <strong>mai</strong></td><td><strong>Non</strong> vado <strong>mai</strong> a teatro.</td><td>Double negative, and it's compulsory.</td></tr>
+    </tbody></table></div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>قیدهای تکرار معمولاً <strong>بعد</strong> از فعل میان: <bdi>Esco spesso</bdi>. <bdi>Di solito</bdi> (معمولاً) و <bdi>Qualche volta</bdi> (گاهی) می‌تونن اول جمله بیان. «هیچ‌وقت» دو تیکه‌ست: <bdi>non</bdi> + فعل + <bdi>mai</bdi>، دقیقاً مثل فارسی که می‌گیم «هیچ‌وقت <strong>نمی‌</strong>رم» (دوبار منفی).</p></div>
+
+  <h4>Days of the week (all lower-case!)</h4>
+  <div class="num-grid">
+    <button class="tile" data-say="lunedì"><b>L</b><span>lunedì</span></button>
+    <button class="tile" data-say="martedì"><b>M</b><span>martedì</span></button>
+    <button class="tile" data-say="mercoledì"><b>M</b><span>mercoledì</span></button>
+    <button class="tile" data-say="giovedì"><b>G</b><span>giovedì</span></button>
+    <button class="tile" data-say="venerdì"><b>V</b><span>venerdì</span></button>
+    <button class="tile" data-say="sabato"><b>S</b><span>sabato</span></button>
+    <button class="tile" data-say="domenica"><b>D</b><span>domenica (f)</span></button>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Form</th><th>Meaning</th><th>From the story</th></tr></thead>
+    <tbody>
+      <tr><td><strong>il</strong> venerdì / <strong>la</strong> domenica</td><td>every Friday / on Sundays (habit)</td><td>Io <strong>il venerdì</strong> gioco a pallavolo.</td></tr>
+      <tr><td>venerdì (no article)</td><td>this (coming) Friday</td><td><strong>Venerdì</strong> sera usciamo?</td></tr>
+    </tbody></table></div>
+  <p class="small"><em>Perché?</em> = Why? · <em>Perché…</em> = Because… One word, two jobs: "Perché? – Perché il sabato esco sempre."</p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>با حرف تعریف (<bdi>il venerdì</bdi>) یعنی «جمعه‌ها» (عادت). بدون حرف تعریف (<bdi>venerdì</bdi>) یعنی «همین جمعه». روزها با حرف کوچیک نوشته می‌شن. همه مذکرن به جز <bdi>la domenica</bdi>. یادت باشه هفته‌ی ایتالیایی از دوشنبه شروع می‌شه، نه از شنبه! <bdi>Perché</bdi> هم یعنی «چرا» و هم «چون».</p></div>
+
+  <div class="errors">
+    <h4>⚠️ Common errors</h4>
+    <div class="err-row"><span class="x">Vado mai al cinema.</span><span class="v">Non vado mai al cinema.</span><span class="why">mai needs non.</span></div>
+    <div class="err-row"><span class="x">Io sempre esco il sabato.</span><span class="v">Io esco sempre il sabato.</span><span class="why">sempre after the verb.</span></div>
+    <div class="err-row"><span class="x">Il Lunedì</span><span class="v">il lunedì</span><span class="why">Days are lower-case.</span></div>
+    <div class="err-row"><span class="x">Il domenica</span><span class="v">La domenica</span><span class="why">domenica is feminine.</span></div>
+    <div class="err-row"><span class="x">Sabato gioco sempre a calcio.</span><span class="v">Il sabato gioco sempre a calcio.</span><span class="why">Habit → use the article.</span></div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>اشتباه رایج: جا انداختن <bdi>non</bdi> قبل از <bdi>mai</bdi>، و گذاشتن <bdi>sempre</bdi> قبل از فعل. برای عادت‌ها هم حرف تعریف رو فراموش نکن: <bdi>il sabato</bdi> = شنبه‌ها.</p></div>
+</section>
+
+<!-- SECTION: Vocabulary in Context -->
+<section class="lesson-section" id="vocab" data-title="4 · Vocabolario in contesto">
+  <h2 class="section-title"><span class="num">4</span> Vocabolario in contesto</h2>
+
+  <h4>Visual: four verbs for free time</h4>
+  <div class="wordmap">
+    <div class="hub">Che cosa fai nel tempo libero?</div>
+    <div class="cluster"><b>🎯 fare + activity / sport</b>fare yoga · fare sport · fare una passeggiata · fare shopping · fare foto</div>
+    <div class="cluster"><b>⚽ giocare a + game / sport</b>giocare a calcio · a pallavolo · a tennis · a carte · a scacchi</div>
+    <div class="cluster"><b>🎸 suonare + instrument</b>suonare il tar · la chitarra · il pianoforte · la batteria</div>
+    <div class="cluster"><b>🚶 andare + place</b>andare al cinema · a teatro · in palestra · in piscina · a un concerto</div>
+    <div class="cluster"><b>📚 others</b>leggere · ascoltare musica · guardare le serie · cucinare · ballare · dormire</div>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>چهار فعل اصلی: <bdi>fare</bdi> برای فعالیت‌ها (یوگا، پیاده‌روی)، <bdi>giocare a</bdi> برای بازی‌ها و ورزش‌های توپی، <bdi>suonare</bdi> برای ساز (فارسی می‌گیم «تار <strong>زدن</strong>»)، <bdi>andare</bdi> برای جاها. «فوتبال بازی کردن» می‌شه <bdi>giocare a calcio</bdi> (با <bdi>a</bdi>).</p></div>
+
+  <div class="vocab-group"><h4>🎭 Il tempo libero</h4>
+  <div class="vocab-list">
+    <div class="vocab-item"><div><span class="w">il tempo libero</span> <span class="pos">n. m.</span> <span class="ipa">/ˈtɛmpo ˈlibero/</span> <button class="say" data-say="il tempo libero">🔊</button></div><div class="en">free time</div><div class="ex">"Che cosa fai nel tempo libero?"</div></div>
+    <div class="vocab-item"><div><span class="w">leggere</span> <span class="pos">v.</span> <span class="ipa">/ˈlɛddʒere/</span> <button class="say" data-say="leggere">🔊</button></div><div class="en">to read (leggo /ˈlɛɡɡo/, leggi /ˈlɛddʒi/)</div><div class="ex">"Mi piace molto leggere."</div></div>
+    <div class="vocab-item"><div><span class="w">suonare</span> <span class="pos">v.</span> <span class="ipa">/swoˈnare/</span> <button class="say" data-say="suonare">🔊</button></div><div class="en">to play (an instrument)</div><div class="ex">"Suono il tar."</div></div>
+    <div class="vocab-item"><div><span class="w">giocare (a)</span> <span class="pos">v.</span> <span class="ipa">/dʒoˈkare/</span> <button class="say" data-say="giocare">🔊</button></div><div class="en">to play (a game/sport) · tu gio<strong>ch</strong>i, noi gio<strong>ch</strong>iamo</div><div class="ex">"Gioco a pallavolo fino alle nove."</div></div>
+    <div class="vocab-item"><div><span class="w">ballare</span> <span class="pos">v.</span> <span class="ipa">/balˈlare/</span> <button class="say" data-say="ballare">🔊</button></div><div class="en">to dance</div><div class="ex">"Ti piace ballare?"</div></div>
+    <div class="vocab-item"><div><span class="w">il teatro · il cinema</span> <span class="pos">n. m.</span> <span class="ipa">/teˈatro/ · /ˈtʃinema/</span> <button class="say" data-say="il teatro, il cinema">🔊</button></div><div class="en">theatre · cinema (pl. i cinema)</div><div class="ex">"Preferisco il teatro."</div></div>
+    <div class="vocab-item"><div><span class="w">il concerto</span> <span class="pos">n. m.</span> <span class="ipa">/konˈtʃɛrto/</span> <button class="say" data-say="il concerto">🔊</button></div><div class="en">concert</div><div class="ex">"il concerto jazz in piazza Santo Stefano"</div></div>
+    <div class="vocab-item"><div><span class="w">il locale</span> <span class="pos">n. m.</span> <span class="ipa">/loˈkale/</span> <button class="say" data-say="il locale">🔊</button></div><div class="en">venue, bar, club</div><div class="ex">"Vado nei piccoli locali con la musica dal vivo."</div></div>
+    <div class="vocab-item"><div><span class="w">la serata</span> <span class="pos">n. f.</span> <span class="ipa">/seˈrata/</span> <button class="say" data-say="la serata">🔊</button></div><div class="en">evening (as an event)</div><div class="ex">"Mi piacciono le serate a Bologna."</div></div>
+    <div class="vocab-item"><div><span class="w">in ritardo · in anticipo · in orario</span> <span class="pos">expr.</span> <span class="ipa">/in riˈtardo/</span> <button class="say" data-say="in ritardo, in anticipo, in orario">🔊</button></div><div class="en">late · early · on time</div><div class="ex">"Oh no, sono in ritardo!"</div></div>
+    <div class="vocab-item"><div><span class="w">cominciare · finire</span> <span class="pos">v.</span> <span class="ipa">/kominˈtʃare/ · /fiˈnire/</span> <button class="say" data-say="cominciare, finire">🔊</button></div><div class="en">to start · to finish</div><div class="ex">"Il concerto comincia alle nove e mezza."</div></div>
+    <div class="vocab-item"><div><span class="w">preferire</span> <span class="pos">v. (-isc-)</span> <span class="ipa">/prefeˈrire/</span> <button class="say" data-say="preferire, preferisco">🔊</button></div><div class="en">to prefer</div><div class="ex">"Preferisco il teatro."</div></div>
+  </div></div>
+
+  <h4>🕘 Che ora è? / Che ore sono? Telling the time</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Time</th><th>Italian</th><th>🔊</th></tr></thead>
+    <tbody>
+      <tr><td>1:00</td><td>È <strong>l'una</strong>. <span class="small muted">(singular!)</span></td><td><button class="say" data-say="È l'una.">🔊</button></td></tr>
+      <tr><td>9:00</td><td>Sono <strong>le nove</strong>.</td><td><button class="say" data-say="Sono le nove.">🔊</button></td></tr>
+      <tr><td>9:15</td><td>Sono le nove <strong>e un quarto</strong>.</td><td><button class="say" data-say="Sono le nove e un quarto.">🔊</button></td></tr>
+      <tr><td>9:20</td><td>Sono le nove <strong>e venti</strong>.</td><td><button class="say" data-say="Sono le nove e venti.">🔊</button></td></tr>
+      <tr><td>9:30</td><td>Sono le nove <strong>e mezza</strong> / e mezzo / e trenta.</td><td><button class="say" data-say="Sono le nove e mezza.">🔊</button></td></tr>
+      <tr><td>9:45</td><td>Sono le dieci <strong>meno un quarto</strong>.</td><td><button class="say" data-say="Sono le dieci meno un quarto.">🔊</button></td></tr>
+      <tr><td>12:00 / 0:00</td><td>È <strong>mezzogiorno</strong> / È <strong>mezzanotte</strong>.</td><td><button class="say" data-say="È mezzogiorno. È mezzanotte.">🔊</button></td></tr>
+      <tr><td>at 21:30</td><td><strong>alle</strong> ventuno e trenta (timetables, tickets)</td><td><button class="say" data-say="alle ventuno e trenta">🔊</button></td></tr>
+    </tbody></table></div>
+  <p class="small"><strong>Ask:</strong> Che ora è? = Che ore sono? (both fine). <strong>At what time?</strong> A che ora…? → <strong>Alle</strong> nove · <strong>All'</strong>una · <strong>A</strong> mezzogiorno.</p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>ساعت یک مفرده: <bdi>È l'una</bdi>. بقیه جمع‌ان: <bdi>Sono le nove</bdi>. ربع = <bdi>un quarto</bdi>، نیم = <bdi>mezza</bdi>. «یه ربع به ده» می‌شه <bdi>le dieci meno un quarto</bdi> (ده منهای یه ربع). تو برنامه‌ها و بلیت‌ها ساعت ۲۴ ساعته‌ست (<bdi>alle 21:30</bdi>).</p></div>
+
+  <div class="colloc">
+    <h4>🔗 Collocation box</h4>
+    <ul>
+      <li><strong>uscire con</strong> gli amici · <strong>uscire la sera</strong> · <strong>uscire di casa</strong> (leave home)</li>
+      <li><strong>andare a letto</strong> (go to bed) · <strong>andare a ballare</strong> · <strong>andare a fare</strong> la spesa</li>
+      <li><strong>finire di</strong> + infinitive → <em>finisco di lavorare</em></li>
+      <li><strong>musica dal vivo</strong> (live music) · <strong>fino a tardi</strong> (until late)</li>
+      <li><strong>Va bene!</strong> / <strong>Per me va bene</strong> (OK / works for me) · <strong>A venerdì!</strong> (see you Friday)</li>
+      <li><strong>Perché non</strong> + noi verb? → <em>Perché non andiamo al concerto?</em> (suggestion)</li>
+    </ul>
+  </div>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p><bdi>Perché non andiamo…?</bdi> = «چرا نریم...؟». یه راه خیلی رایج برای پیشنهاد دادن. <bdi>A venerdì!</bdi> = «جمعه می‌بینمت!»</p></div>
+</section>
+
+<!-- SECTION: Practice — Grammar -->
+<section class="lesson-section" id="practice-grammar" data-title="5 · Pratica — Grammatica">
+  <h2 class="section-title"><span class="num">5</span> Pratica · Grammatica</h2>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>بنویس و <bdi>Controlla</bdi> یا Enter رو بزن. همه‌ی تمرین‌ها درباره‌ی همین آدم‌ها و همین هفته‌ان.</p></div>
+
+  <h3 class="sub-title">3.1 · Piacere</h3>
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">A · Controllata</span><h4>Piace or piacciono?</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>به چیزی که دوستش دارن نگاه کن: مفرده، جمعه، یا یه کاره؟</p></div>
+    <ol class="ex-items">
+      <li>A Darya <input class="blank" data-a="piacciono" aria-label="1"> i film iraniani.</li>
+      <li>A Thomas <input class="blank" data-a="piace" aria-label="2"> il jazz.</li>
+      <li>A Luca non <input class="blank" data-a="piacciono" aria-label="3"> le discoteche.</li>
+      <li>Ad Ana <input class="blank" data-a="piace" aria-label="4"> giocare a pallavolo.</li>
+      <li>Mi <input class="blank" data-a="piace" aria-label="5"> leggere e suonare.</li>
+      <li>Sara, ti <input class="blank" data-a="piacciono" aria-label="6"> i tortellini?</li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">B · Scelta</span><h4>React like a local</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>به جمله‌ی بقیه واکنش نشون بده. اول ببین جمله مثبته یا منفی، بعد ببین موافقی یا مخالف.</p></div>
+    <div class="mcq" data-a="a" data-why="Positive + you agree → Anche a me."><p class="q">1. Sara: "Mi piace il jazz!" You love jazz too.</p><div class="opts"><button data-o="a">Anche a me!</button><button data-o="b">Neanche a me!</button><button data-o="c">Anch'io!</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="b" data-why="Negative + you agree → Neanche a me."><p class="q">2. Darya: "Le discoteche non mi piacciono." You hate them too.</p><div class="opts"><button data-o="a">Anche a me!</button><button data-o="b">Neanche a me!</button><button data-o="c">A me sì!</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="c" data-why="Negative + you disagree → A me sì."><p class="q">3. Thomas: "Il cinema non mi piace." You love cinema.</p><div class="opts"><button data-o="a">A me no.</button><button data-o="b">Neanche a me.</button><button data-o="c">A me sì!</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="b" data-why="Talking about Darya (her) → le piace."><p class="q">4. Luca about Darya: "___ piace molto leggere."</p><div class="opts"><button data-o="a">Gli</button><button data-o="b">Le</button><button data-o="c">Ti</button></div><p class="fb"></p></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">C · Trasformazione</span><h4>From "amare" to "piacere"</h4></div>
+    <p class="instr">Rewrite with <em>piacere</em>. Write the whole sentence.</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>جمله رو با <bdi>piacere</bdi> بازنویسی کن. فاعل عوض می‌شه: «من دوست دارم» ← «به من خوش میاد».</p></div>
+    <ol class="ex-items">
+      <li>Io amo il teatro. → <input class="blank full" data-a="mi piace il teatro" data-show="Mi piace il teatro." aria-label="1"></li>
+      <li>Tu ami le serie TV? → <input class="blank full" data-a="ti piacciono le serie tv|ti piacciono le serie tv?" data-show="Ti piacciono le serie TV?" aria-label="2"></li>
+      <li>Thomas ama ballare. → <input class="blank full" data-a="a thomas piace ballare|gli piace ballare" data-show="A Thomas piace ballare. / Gli piace ballare." aria-label="3"></li>
+      <li>Darya non ama le discoteche. → <input class="blank full" data-a="a darya non piacciono le discoteche|non le piacciono le discoteche" data-show="A Darya non piacciono le discoteche." aria-label="4"></li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag free">D · Libera</span><h4>Your taste profile</h4></div>
+    <p class="instr">Write 6 sentences for your Tandem profile: 3 things you like (one singular, one plural, one activity), 2 things you don't, and one thing a family member or friend likes (<em>gli / le piace…</em>).</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>۶ جمله برای پروفایل تاندمت بنویس: ۳ چیزی که دوست داری (یه مفرد، یه جمع، یه کار)، ۲ چیزی که دوست نداری، و یه چیزی که یکی از خانواده یا دوستات دوست داره.</p></div>
+    <textarea class="free" data-key="g1-free" placeholder="Mi piace… Mi piacciono… Mi piace + verbo… Non mi piace… Mia sorella Neda: le piace…"></textarea>
+    <p class="saved-note">💾 Saved automatically in this browser.</p>
+  </div>
+
+  <h3 class="sub-title">3.2 · Andare, uscire, -ire</h3>
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">A · Controllata</span><h4>Who goes where?</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>فعل رو صرف کن. الگوی چکمه یادت باشه!</p></div>
+    <ol class="ex-items">
+      <li>Io il venerdì <input class="blank" data-a="vado" aria-label="1"> (andare) in palestra.</li>
+      <li>Luca e i suoi amici <input class="blank" data-a="escono" aria-label="2"> (uscire) il sabato.</li>
+      <li>Ragazzi, dove <input class="blank" data-a="andate" aria-label="3"> (andare) stasera?</li>
+      <li>Darya <input class="blank" data-a="finisce" aria-label="4"> (finire) di lavorare alle sette.</li>
+      <li>Noi <input class="blank" data-a="usciamo" aria-label="5"> (uscire) venerdì sera.</li>
+      <li>Tu <input class="blank" data-a="preferisci" aria-label="6"> (preferire) il cinema o il teatro?</li>
+      <li>Thomas e Sara <input class="blank" data-a="vanno" aria-label="7"> (andare) al concerto.</li>
+      <li>La domenica Luca <input class="blank" data-a="dorme" aria-label="8"> (dormire) fino a tardi.</li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">B · Classificazione</span><h4>-isc- or not?</h4></div>
+    <p class="instr">Tap a form, then the right box. Correct form or wrong form?</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>هر شکل رو بخون و تصمیم بگیر درسته یا غلط.</p></div>
+    <div class="sorter">
+      <div class="chips">
+        <button class="chip" data-c="ok">capisco</button><button class="chip" data-c="no">finiscemo</button><button class="chip" data-c="ok">escono</button><button class="chip" data-c="no">uscono</button><button class="chip" data-c="ok">preferite</button><button class="chip" data-c="no">dormisco</button><button class="chip" data-c="ok">vanno</button><button class="chip" data-c="no">ando</button><button class="chip" data-c="ok">pulisce</button><button class="chip" data-c="no">preferiscete</button>
+      </div>
+      <div class="buckets">
+        <div class="bucket" data-c="ok"><h5>✅ Corretto</h5><div class="drop"></div></div>
+        <div class="bucket" data-c="no"><h5>❌ Sbagliato</h5><div class="drop"></div></div>
+      </div>
+      <p class="ex-fb" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">C · Scelta</span><h4>a, in or al?</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>ترکیب درست رو انتخاب کن. این‌ها ترکیب‌های ثابتن.</p></div>
+    <div class="mcq" data-a="b"><p class="q">1. Luca va spesso ___ teatro.</p><div class="opts"><button data-o="a">al</button><button data-o="b">a</button><button data-o="c">in</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="a"><p class="q">2. Ana propone di andare ___ cinema.</p><div class="opts"><button data-o="a">al</button><button data-o="b">a</button><button data-o="c">in</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="c"><p class="q">3. Il martedì Thomas va ___ palestra.</p><div class="opts"><button data-o="a">al</button><button data-o="b">a</button><button data-o="c">in</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="b"><p class="q">4. Darya va ___ letto alle undici.</p><div class="opts"><button data-o="a">al</button><button data-o="b">a</button><button data-o="c">in</button></div><p class="fb"></p></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag free">D · Libera</span><h4>Reply in the group chat</h4></div>
+    <p class="instr">Sara writes: "Ragazzi, sabato dove andiamo? Usciamo?" Write your reply (3–4 lines): suggest a place (<em>Perché non andiamo…?</em>), say what time you finish work, and ask what the others prefer (<em>Voi preferite…?</em>).</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>سارا تو گروه پرسیده شنبه کجا بریم. جوابت رو بنویس: یه جا پیشنهاد بده، بگو ساعت چند کارت تموم می‌شه، و بپرس بقیه چی ترجیح می‌دن.</p></div>
+    <textarea class="free" data-key="g2-free" placeholder="Ciao! Perché non andiamo…? Io finisco di lavorare alle… Voi preferite…?"></textarea>
+    <p class="saved-note">💾 Saved automatically in this browser.</p>
+  </div>
+
+  <h3 class="sub-title">3.3 · Frequency, non… mai, days</h3>
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">A · Riordina</span><h4>Put the words in order</h4></div>
+    <p class="instr">Write the sentence with the words in the correct order.</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>کلمه‌ها رو مرتب کن و کل جمله رو بنویس. جای قید تکرار و <bdi>non… mai</bdi> مهمه.</p></div>
+    <ol class="ex-items">
+      <li>Darya / mai / va / non / in discoteca → <input class="blank full" data-a="darya non va mai in discoteca" data-show="Darya non va mai in discoteca." aria-label="1"></li>
+      <li>Luca / sempre / esce / il sabato → <input class="blank full" data-a="luca esce sempre il sabato|il sabato luca esce sempre" data-show="Luca esce sempre il sabato." aria-label="2"></li>
+      <li>di solito / Thomas / al cinema / non va → <input class="blank full" data-a="di solito thomas non va al cinema|thomas di solito non va al cinema" data-show="Di solito Thomas non va al cinema." aria-label="3"></li>
+      <li>spesso / la domenica / fa yoga / Darya → <input class="blank full" data-a="la domenica darya fa spesso yoga|darya fa spesso yoga la domenica|la domenica darya fa yoga spesso|darya fa yoga spesso la domenica" data-show="La domenica Darya fa spesso yoga." aria-label="4"></li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">B · Scelta</span><h4>Every Friday or this Friday?</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>عادته یا فقط همین یه بار؟ با حرف تعریف یا بدون؟</p></div>
+    <div class="mcq" data-a="a" data-why="Habit → il martedì."><p class="q">1. Ana gioca a pallavolo ogni martedì → "Ana gioca a pallavolo ___."</p><div class="opts"><button data-o="a">il martedì</button><button data-o="b">martedì</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="b" data-why="One specific Friday → venerdì."><p class="q">2. Sara: "___ sera usciamo?" (this week only)</p><div class="opts"><button data-o="a">Il venerdì</button><button data-o="b">Venerdì</button></div><p class="fb"></p></div>
+    <div class="mcq" data-a="c" data-why="domenica is feminine → la domenica."><p class="q">3. "___ Darya fa yoga al parco." (every Sunday)</p><div class="opts"><button data-o="a">Il domenica</button><button data-o="b">Domenica</button><button data-o="c">La domenica</button></div><p class="fb"></p></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">C · Controllata</span><h4>How often? Use the clue</h4></div>
+    <p class="instr">Fill in the frequency word (100% = sempre, 0% = non… mai).</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>با کمک درصد، قید تکرار مناسب رو بنویس.</p></div>
+    <ol class="ex-items">
+      <li>Ana arriva <input class="blank" data-a="sempre" aria-label="1"> in ritardo. (100%)</li>
+      <li>Darya <input class="blank s" data-a="non" aria-label="2a"> è <input class="blank s" data-a="mai" aria-label="2b"> in ritardo. (0%)</li>
+      <li>Luca va <input class="blank" data-a="spesso" aria-label="3"> a teatro. (70%)</li>
+      <li>Thomas va al cinema <input class="blank w" data-a="qualche volta|raramente" data-show="qualche volta" aria-label="4">. (20–30%)</li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag free">D · Libera</span><h4>Your honest week</h4></div>
+    <p class="instr">Write 6 sentences about your real week: use <em>sempre, di solito, spesso, qualche volta, non… mai</em> and at least two days with the article (<em>il lunedì…</em>). Add one <em>perché</em>.</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>۶ جمله درباره‌ی هفته‌ی واقعی خودت بنویس، با قیدهای تکرار و حداقل دو روز با حرف تعریف. یه جمله با <bdi>perché</bdi> (چون) هم بنویس.</p></div>
+    <textarea class="free" data-key="g3-free" placeholder="Il lunedì di solito… Non vado mai… perché…"></textarea>
+    <p class="saved-note">💾 Saved automatically in this browser.</p>
+  </div>
+</section>
+
+<!-- SECTION: Practice — Vocabulary -->
+<section class="lesson-section" id="practice-vocab" data-title="6 · Pratica — Vocabolario">
+  <h2 class="section-title"><span class="num">6</span> Pratica · Vocabolario</h2>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">A · Classificazione</span><h4>fare, giocare, suonare or andare?</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>هر فعالیت با کدوم فعل میاد؟ روی فعالیت بزن، بعد روی فعل.</p></div>
+    <div class="sorter">
+      <div class="chips">
+        <button class="chip" data-c="fare">yoga</button><button class="chip" data-c="giocare">a calcio</button><button class="chip" data-c="suonare">la chitarra</button><button class="chip" data-c="andare">al cinema</button><button class="chip" data-c="fare">una passeggiata</button><button class="chip" data-c="giocare">a carte</button><button class="chip" data-c="suonare">il pianoforte</button><button class="chip" data-c="andare">in piscina</button><button class="chip" data-c="fare">sport</button><button class="chip" data-c="andare">a teatro</button>
+      </div>
+      <div class="buckets">
+        <div class="bucket" data-c="fare"><h5>fare</h5><div class="drop"></div></div>
+        <div class="bucket" data-c="giocare"><h5>giocare</h5><div class="drop"></div></div>
+        <div class="bucket" data-c="suonare"><h5>suonare</h5><div class="drop"></div></div>
+        <div class="bucket" data-c="andare"><h5>andare</h5><div class="drop"></div></div>
+      </div>
+      <p class="ex-fb" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">B · Dettato</span><h4>Che ore sono? Time dictation 🕘</h4></div>
+    <p class="instr">Listen and write the time in digits (e.g. 9:15).</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>گوش بده و ساعت رو با عدد بنویس (مثلاً ۹:۱۵). برای ساعت‌های بعدازظهر هم ۱۲ ساعته قبوله هم ۲۴ ساعته.</p></div>
+    <ol class="ex-items">
+      <li><button class="say" data-say="Sono le nove e un quarto.">🔊</button> <input class="blank s" data-a="9:15|21:15" data-norm="digits" aria-label="1"></li>
+      <li><button class="say" data-say="È l'una e mezza.">🔊</button> <input class="blank s" data-a="1:30|13:30" data-norm="digits" aria-label="2"></li>
+      <li><button class="say" data-say="Sono le sette meno un quarto.">🔊</button> <input class="blank s" data-a="6:45|18:45" data-norm="digits" aria-label="3"></li>
+      <li><button class="say" data-say="Il treno parte alle diciotto e cinquanta.">🔊</button> <input class="blank s" data-a="18:50" data-norm="digits" aria-label="4"></li>
+      <li><button class="say" data-say="Sono le undici e dieci.">🔊</button> <input class="blank s" data-a="11:10|23:10" data-norm="digits" aria-label="5"></li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">C · Scrittura</span><h4>Write the time in words</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>ساعت رو با حروف بنویس و با <bdi>Sono le…</bdi> یا <bdi>È…</bdi> شروع کن.</p></div>
+    <ol class="ex-items">
+      <li>8:00 → <input class="blank w" data-a="sono le otto" aria-label="1"></li>
+      <li>1:00 → <input class="blank w" data-a="è l'una" aria-label="2"></li>
+      <li>10:30 → <input class="blank w" data-a="sono le dieci e mezza|sono le dieci e mezzo|sono le dieci e trenta" data-show="Sono le dieci e mezza." aria-label="3"></li>
+      <li>12:00 (noon) → <input class="blank w" data-a="è mezzogiorno" aria-label="4"></li>
+    </ol>
+    <div class="btn-row"><button class="btn primary btn-check">Controlla</button><button class="btn btn-reveal">Mostra soluzioni</button><button class="btn btn-reset">↺</button></div>
+    <p class="ex-fb" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag">D · Flashcards</span><h4>Flip &amp; recall</h4></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>قبل از برگردوندن کارت، جواب رو بلند به ایتالیایی بگو.</p></div>
+    <div class="cards">
+      <button class="flashcard" data-say="Neanche a me!"><span class="front">Me neither!</span><span class="back">Neanche a me!</span></button>
+      <button class="flashcard" data-say="Sono in ritardo."><span class="front">I'm late.</span><span class="back">Sono in ritardo.</span></button>
+      <button class="flashcard" data-say="Che ore sono?"><span class="front">What time is it?</span><span class="back">Che ore sono?</span></button>
+      <button class="flashcard" data-say="Non esco mai."><span class="front">I never go out.</span><span class="back">Non esco mai.</span></button>
+      <button class="flashcard" data-say="la musica dal vivo"><span class="front">live music</span><span class="back">la musica dal vivo</span></button>
+      <button class="flashcard" data-say="Perché non andiamo al cinema?"><span class="front">Why don't we go to the cinema?</span><span class="back">Perché non andiamo al cinema?</span></button>
+      <button class="flashcard" data-say="suonare la chitarra"><span class="front">to play the guitar</span><span class="back">suonare la chitarra</span></button>
+      <button class="flashcard" data-say="il mercoledì"><span class="front">on Wednesdays</span><span class="back">il mercoledì</span></button>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-head"><span class="tag free">E · Produzione</span><h4>Your free-time schedule</h4></div>
+    <p class="instr">Write your ideal free-time week, day by day (Mon–Sun): activity + time + who with. Example: <em>Il lunedì alle sette vado in palestra con Thomas.</em></p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>برنامه‌ی اوقات فراغت ایده‌آلت رو برای هر روز هفته بنویس: چه کاری، ساعت چند، با کی.</p></div>
+    <textarea class="free" data-key="v-free" placeholder="Il lunedì alle sette… Il martedì… La domenica…"></textarea>
+    <p class="saved-note">💾 Saved automatically in this browser.</p>
+  </div>
+</section>
+
+<!-- SECTION: Speaking Tasks -->
+<section class="lesson-section" id="speaking" data-title="7 · Parlare — Speaking">
+  <h2 class="section-title"><span class="num">7</span> Parlare · Speaking tasks</h2>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>ضبط صدا رو آماده کن. برای هر تمرین بخون چی رو ضبط کنی و به چی گوش بدی.</p></div>
+
+  <div class="task">
+    <h3>⏱️ Task 1 · Timed monologue: "La mia settimana"</h3>
+    <dl class="task-meta">
+      <dt>What to do</dt><dd>Describe your typical week without stopping: what you do on which days, at what time, how often, what you like and don't like. Fillers allowed: <em>allora…, poi…, di solito…</em></dd>
+      <dt>How long</dt><dd>90 seconds</dd>
+      <dt>Record</dt><dd>The full monologue.</dd>
+      <dt>Listen for</dt><dd>At least 4 frequency words; <em>non… mai</em> with both parts; <em>il</em> + day for habits; <em>alle</em> + time.</dd>
+    </dl>
+    <div class="timer" data-s="90"><span class="t-display">1:30</span><button class="btn primary t-start">▶ Start</button><button class="btn t-reset">↺</button></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>هفته‌ی معمولت رو بدون توقف توصیف کن: چه روزهایی چیکار می‌کنی، ساعت چند، هر چند وقت یه بار، و چی رو دوست داری یا نداری. بعد بشمر چندتا قید تکرار استفاده کردی.</p></div>
+  </div>
+
+  <div class="task">
+    <h3>🎭 Task 2 · Roleplay: planning Saturday</h3>
+    <dl class="task-meta">
+      <dt>What to do</dt><dd>Play both roles. Two friends try to agree on a plan. They must disagree at least twice before agreeing on a place and a time.</dd>
+      <dt>How long</dt><dd>3 minutes</dd>
+      <dt>Record</dt><dd>The whole conversation.</dd>
+      <dt>Listen for</dt><dd><em>Anche a me / Neanche a me / A me sì / A me no</em> used correctly; suggestions with <em>Perché non…?</em>; a clear time with <em>alle…</em>.</dd>
+    </dl>
+    <div class="role-cards">
+      <div class="role"><b>A · Thomas</b><br>Loves jazz and football, hates cinema and discos. Finishes work at 6 p.m. Prefers early evenings.</div>
+      <div class="role"><b>B · You</b><br>Love cinema and dancing, don't like football. Do yoga on Saturday mornings. Prefer late evenings.</div>
+    </div>
+    <div class="timer" data-s="180"><span class="t-display">3:00</span><button class="btn primary t-start">▶ Start</button><button class="btn t-reset">↺</button></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>هر دو نقش رو بازی کن. دو تا دوست باید برای شنبه توافق کنن، ولی قبلش حداقل دو بار مخالفت کنن. آخرش جا و ساعت مشخص باشه.</p></div>
+  </div>
+
+  <div class="task">
+    <h3>💬 Task 3 · Opinion: "Il venerdì sera è meglio restare a casa."</h3>
+    <dl class="task-meta">
+      <dt>What to do</dt><dd>Agree or disagree: "On Friday nights it's better to stay home." Give 2–3 reasons with <em>perché</em>, and talk about what you like / don't like. Frames: <em>Secondo me… / Sono d'accordo / Non sono d'accordo, perché…</em></dd>
+      <dt>How long</dt><dd>90 seconds</dd>
+      <dt>Record</dt><dd>Your statement.</dd>
+      <dt>Listen for</dt><dd><em>piace</em> vs <em>piacciono</em>; correct <em>esco / escono</em>; did you justify each point?</dd>
+    </dl>
+    <div class="timer" data-s="90"><span class="t-display">1:30</span><button class="btn primary t-start">▶ Start</button><button class="btn t-reset">↺</button></div>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>موافقی یا مخالف: «جمعه‌شب بهتره خونه بمونیم»؟ با <bdi>Secondo me…</bdi> (به نظرم) و <bdi>Sono d'accordo / Non sono d'accordo</bdi> (موافقم / مخالفم) شروع کن و ۲ یا ۳ دلیل با <bdi>perché</bdi> بیار.</p></div>
+  </div>
+
+  <div class="task">
+    <h3>🎧 Task 4 · Shadowing: the group chat</h3>
+    <dl class="task-meta">
+      <dt>What to do</dt><dd>Use <a href="#scene2">Scena 2</a>. (1) Listen and read. (2) Speak along with the audio. (3) Read every message aloud with the right emotion: excited Sara, grumpy Thomas, sad Luca.</dd>
+      <dt>How long</dt><dd>3 rounds · about 5 minutes</dd>
+      <dt>Record</dt><dd>Round 3.</dd>
+      <dt>Listen for</dt><dd>Question intonation (<em>Dove andiamo?</em>). The /ʃ/ in <em>uscite</em>. Times said smoothly: <em>alle nove e mezza</em>.</dd>
+    </dl>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>دور سوم هر پیام رو با احساس مناسب بخون: سارای هیجان‌زده، توماسِ غرغرو، لوکای ناراحت. به لحن سؤالی و صدای «ش» در <bdi>uscite</bdi> دقت کن.</p></div>
+  </div>
+</section>
+
+<!-- SECTION: Tips & Strategies -->
+<section class="lesson-section" id="tips" data-title="8 · Consigli — Tips">
+  <h2 class="section-title"><span class="num">8</span> Consigli · Tips &amp; strategies</h2>
+  <div class="tips">
+    <div class="tip"><h4>1 · Piacere = «خوش آمدن»: use your Persian!</h4><p>Persian «از کتاب خوشم میاد / از فیلم‌ها خوشم میاد» works like Italian: the thing liked drives the verb. Translate mentally as "X is pleasing to me" and the plural becomes obvious.</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>تو ذهنت این‌طوری ترجمه کن: «این به من خوش میاد». اگه چیزی که خوشت میاد جمع باشه، فعل هم جمع می‌شه: <bdi>mi piacciono</bdi>.</p></div></div>
+    <div class="tip"><h4>2 · The boot 👢 is everywhere</h4><p>Many irregular verbs change in io, tu, lui and loro but not in noi and voi: <em>uscire, finire, venire, potere</em>… When you learn a new irregular verb, check the boot first.</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>الگوی چکمه رو برای فعل‌های بعدی هم چک کن. تو درس ۵ با <bdi>venire</bdi> و <bdi>potere</bdi> دوباره می‌بینیش.</p></div></div>
+    <div class="tip"><h4>3 · Italian time culture</h4><p>Dinner with friends rarely starts before 8 p.m.; concerts and clubs start late. A "quarter of an hour" of lateness is often tolerated socially (not at work!). Shops may close for lunch (roughly 1–4 p.m.), especially in smaller towns.</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>تو ایتالیا شام با دوستا معمولاً بعد از ساعت ۸ شروع می‌شه. یه ربع دیر کردن بین دوستا معمولاً اشکال نداره، ولی سر کار نه! تو شهرهای کوچیک خیلی از مغازه‌ها ظهر (حدود ۱ تا ۴) تعطیلن.</p></div></div>
+    <div class="tip"><h4>4 · giocare vs suonare: the Persian trap</h4><p>Persian uses «زدن» for instruments and «بازی کردن» for sports, and English uses "play" for both. Italian has its own pair: <strong>suonare</strong> (instruments) and <strong>giocare a</strong> (games/sports). Never "giocare la chitarra"!</p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>«ساز زدن» = <bdi>suonare</bdi>. «بازی کردن» = <bdi>giocare a</bdi>. انگلیسی برای هر دو <bdi>play</bdi> داره و همین گولت می‌زنه؛ فارسی اینجا بیشتر کمکت می‌کنه!</p></div></div>
+    <div class="tip"><h4>5 · Outside this file: plan a real Italian evening</h4><p>Watch an Italian film on <strong>RaiPlay</strong> (free, Italian subtitles available) or find a real event in your city through Italian cultural institutes or Meetup groups ("italiano" + your city). Then write a two-line review: <em>Mi piace / Non mi piace perché…</em></p>
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>یه فیلم ایتالیایی تو <bdi>RaiPlay</bdi> ببین (رایگانه و زیرنویس ایتالیایی داره)، یا یه رویداد ایتالیایی واقعی تو شهرت پیدا کن (مؤسسه‌ی فرهنگی ایتالیا یا گروه‌های <bdi>Meetup</bdi>). بعد دو خط نقد بنویس با <bdi>Mi piace / Non mi piace perché…</bdi></p></div></div>
+  </div>
+</section>
+
+<!-- SECTION: Listening & Watching -->
+<section class="lesson-section" id="listening" data-title="9 · Ascoltare &amp; guardare">
+  <h2 class="section-title"><span class="num">9</span> Ascoltare &amp; guardare</h2>
+  <div class="resource">
+    <div class="platform">YouTube · One World Italiano</div>
+    <h4>Lessons on "piacere"</h4>
+    <p><strong>Why:</strong> <em>Piacere</em> is the hardest structure in this lesson; seeing it explained with lots of examples helps it stick.</p>
+    <p><strong>Micro-task:</strong> Search the channel for "piacere". Pause after every example and turn it around: if she says <em>mi piace</em>, you say the <em>gli / le</em> version aloud.</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>تو کانال دنبال «<bdi>piacere</bdi>» بگرد. بعد از هر مثال ویدیو رو نگه دار و جمله رو برای «او» (<bdi>gli / le</bdi>) بلند بگو.</p></div>
+  </div>
+  <div class="resource">
+    <div class="platform">YouTube · Italiano con Elisa</div>
+    <h4>Telling the time</h4>
+    <p><strong>Why:</strong> Clear explanation of <em>che ore sono</em>, <em>e un quarto</em>, <em>meno</em>, with examples.</p>
+    <p><strong>Micro-task:</strong> Search "che ore sono" on her channel. Every time a clock appears, say the time aloud <strong>before</strong> she does.</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>«<bdi>che ore sono</bdi>» رو تو کانالش سرچ کن. هر بار ساعتی نشون داد، قبل از خودش ساعت رو بلند بگو.</p></div>
+  </div>
+  <div class="resource">
+    <div class="platform">YouTube · Easy Italian</div>
+    <h4>Street interviews about hobbies and free time</h4>
+    <p><strong>Why:</strong> Real people of all ages talking about what they do in their free time, at natural speed with subtitles.</p>
+    <p><strong>Micro-task:</strong> Search the channel for "tempo libero". In one video, note 5 activities and the verb each person uses (<em>fare, giocare, suonare, andare</em>). Did anyone say <em>non… mai</em>?</p>
+    <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>«<bdi>tempo libero</bdi>» رو سرچ کن. از یه ویدیو ۵ تا فعالیت و فعلی که باهاش اومده رو بنویس. کسی <bdi>non… mai</bdi> گفت؟</p></div>
+  </div>
+</section>
+
+<!-- SECTION: Explore More — Autonomy -->
+<section class="lesson-section" id="explore" data-title="10 · Explore More">
+  <h2 class="section-title"><span class="num">10</span> Explore More · Autonomia</h2>
+  <ol class="explore-list">
+    <li><strong>What's on in Bologna?</strong> Search "eventi Bologna weekend". Choose 3 real events and write for each: day, time (<em>alle…</em>), place, and whether it would appeal to Darya (<em>Le piace?</em>).
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>«<bdi>eventi Bologna weekend</bdi>» رو سرچ کن. ۳ رویداد واقعی انتخاب کن و برای هر کدوم روز، ساعت، مکان و اینکه داریا دوستش داره یا نه رو بنویس.</p></div></li>
+    <li><strong>TV schedule.</strong> Find the RaiPlay or Rai 1 schedule (<em>palinsesto</em>) for tonight. Write 3 programmes with their times in words.
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>جدول برنامه‌های امشب <bdi>Rai 1</bdi> یا <bdi>RaiPlay</bdi> رو پیدا کن (<bdi>palinsesto</bdi>) و ۳ برنامه رو با ساعتشون (به حروف) بنویس.</p></div></li>
+    <li><strong>A film trailer.</strong> Watch the trailer of a recent Italian film on YouTube (search "trailer film italiano"). Write 3 sentences: what it is, whether you like it, and why.
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>تریلر یه فیلم ایتالیایی جدید رو ببین و ۳ جمله بنویس: چیه، دوستش داری یا نه، و چرا.</p></div></li>
+    <li><strong>Mini-survey.</strong> Ask 3 Italians (tandem app, colleague, social media) "Che cosa fai nel tempo libero?" Record their answers and note any frequency words.
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>از ۳ تا ایتالیایی (تو اپ تاندم، همکار، شبکه‌های اجتماعی) بپرس «<bdi>Che cosa fai nel tempo libero?</bdi>» و جواب‌هاشون رو یادداشت کن.</p></div></li>
+    <li><strong>The Giardini Margherita.</strong> Search the park's name and find 3 things people can do there. Write them as <em>Ai Giardini Margherita si può…</em> or just a list of activities with their verbs.
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>اسم پارک <bdi>Giardini Margherita</bdi> رو سرچ کن و ۳ کاری که مردم اونجا می‌کنن رو با فعل مناسبشون بنویس.</p></div></li>
+    <li><strong>Your own interest.</strong> Find something in Italian that genuinely interests you this week and note one new word or phrase from it.
+      <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>این هفته یه چیز ایتالیایی پیدا کن که واقعاً برات جالبه و یه کلمه یا عبارت جدید ازش یادداشت کن.</p></div></li>
+  </ol>
+</section>
+
+<!-- SECTION: Weekly Summary -->
+<section class="lesson-section" id="summary" data-title="11 · Riepilogo — Summary">
+  <h2 class="section-title"><span class="num">11</span> Riepilogo · Lesson summary</h2>
+  <div class="summary-grid">
+    <div class="sum-card"><h4>📐 Grammar</h4><ul><li>mi/ti/gli/le/Le piace + singular / infinitive</li><li>… piacciono + plural</li><li>anche a me · neanche a me · a me sì/no</li><li>andare, uscire · -ire with -isc- (finisco)</li><li>sempre … non … mai · il lunedì vs lunedì</li></ul></div>
+    <div class="sum-card c2"><h4>📚 Vocabulary</h4><ul><li>fare / giocare a / suonare / andare</li><li>days of the week</li><li>time: e un quarto, e mezza, meno un quarto</li><li>in ritardo, in orario</li></ul></div>
+    <div class="sum-card c3"><h4>💬 Key phrases</h4><ul><li>Che cosa fai nel tempo libero?</li><li>Che ore sono? – Sono le…</li><li>A che ora? – Alle…</li><li>Perché non andiamo…? · Per me va bene!</li></ul></div>
+    <div class="sum-card c4"><h4>🇮🇹 Culture</h4><ul><li>Late dinners and late concerts</li><li>The Neptune fountain = meeting point</li><li>The week starts on Monday</li><li>24-hour clock on timetables</li></ul></div>
+  </div>
+
+  <h3>Self-check · Can you…?</h3>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>صادقانه جواب بده. اگه «هنوز نه» زدی، برگرد به همون بخش.</p></div>
+  <ol class="selfcheck">
+    <li>…say 3 things you like and 2 you don't, with the correct piace / piacciono?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…react with anche a me / neanche a me / a me sì / a me no?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…conjugate andare, uscire and finire in all six persons?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…describe your week with at least 4 frequency words?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…explain the difference between il sabato and sabato?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…ask and tell the time, including 1:00, 9:45 and noon?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+    <li>…suggest a plan with "Perché non…?" and fix a meeting time?<div class="sc-btns"><button class="sc-btn" data-v="yes">😀 Sì</button><button class="sc-btn" data-v="almost">🤔 Quasi</button><button class="sc-btn" data-v="no">😬 Non ancora</button></div></li>
+  </ol>
+
+  <h3>Before the next lesson ✅</h3>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>قبل از درس بعدی این کارها رو انجام بده و تیکشون رو بزن.</p></div>
+  <ul class="checklist" data-key="next">
+    <li><label><input type="checkbox"><span>Say the time aloud in Italian every time you look at a clock for one day.</span></label></li>
+    <li><label><input type="checkbox"><span>Chant the "boot" verbs: vado–vai–va–andiamo–andate–vanno · esco… · finisco…</span></label></li>
+    <li><label><input type="checkbox"><span>Record Task 1 ("La mia settimana") a second time and compare.</span></label></li>
+    <li><label><input type="checkbox"><span>Watch one Italian trailer or short film and write 2 lines with piace/piacciono.</span></label></li>
+    <li><label><input type="checkbox"><span>Send one real message in Italian proposing a plan ("Perché non…?").</span></label></li>
+  </ul>
+</section>
+
+<!-- SECTION: Answer Key -->
+<section class="lesson-section answer-key" id="answers" data-title="12 · Soluzioni — Answer Key">
+  <h2 class="section-title"><span class="num">12</span> Soluzioni · Answer key</h2>
+  <p class="callout"><strong>Speaking and free-writing tasks don't have fixed answers — review your own output or share with a tutor.</strong></p>
+  <div class="farsi-note" lang="fa" dir="rtl"><span class="fa-label">فارسی</span><p>تمرین‌های گفتاری و نوشتاری آزاد جواب ثابت ندارن. خودت بررسیشون کن یا به معلم نشون بده.</p></div>
+
+  <details><summary>3.1 · A, Piace or piacciono?</summary><ol><li>piacciono</li><li>piace</li><li>piacciono</li><li>piace <span class="note">(activity → singular; "ad Ana": a → ad before a vowel)</span></li><li>piace <span class="note">(two activities → still singular)</span></li><li>piacciono</li></ol></details>
+  <details><summary>3.1 · B, React</summary><ol><li>Anche a me!</li><li>Neanche a me!</li><li>A me sì!</li><li>Le <span class="note">(to her)</span></li></ol></details>
+  <details><summary>3.1 · C, amare → piacere</summary><ol><li>Mi piace il teatro.</li><li>Ti piacciono le serie TV?</li><li>A Thomas piace ballare. / Gli piace ballare.</li><li>A Darya non piacciono le discoteche. / Non le piacciono…</li></ol></details>
+  <details><summary>3.2 · A, Who goes where?</summary><ol><li>vado</li><li>escono</li><li>andate</li><li>finisce</li><li>usciamo <span class="note">(noi: outside the boot → usc-)</span></li><li>preferisci</li><li>vanno</li><li>dorme <span class="note">(dormire: no -isc-)</span></li></ol></details>
+  <details><summary>3.2 · B, Correct or wrong?</summary><p><strong>Corretto:</strong> capisco, escono, preferite, vanno, pulisce · <strong>Sbagliato:</strong> finiscemo (→ finiamo), uscono (→ escono), dormisco (→ dormo), ando (→ vado), preferiscete (→ preferite)</p></details>
+  <details><summary>3.2 · C, a / in / al</summary><ol><li>a (teatro)</li><li>al (cinema)</li><li>in (palestra)</li><li>a (letto)</li></ol></details>
+  <details><summary>3.3 · A, Word order</summary><ol><li>Darya non va mai in discoteca.</li><li>Luca esce sempre il sabato.</li><li>Di solito Thomas non va al cinema.</li><li>La domenica Darya fa spesso yoga.</li></ol></details>
+  <details><summary>3.3 · B, Every Friday or this Friday?</summary><ol><li>il martedì</li><li>Venerdì</li><li>La domenica</li></ol></details>
+  <details><summary>3.3 · C, How often?</summary><ol><li>sempre</li><li>non … mai <span class="note">(both parts compulsory)</span></li><li>spesso</li><li>qualche volta (or raramente)</li></ol></details>
+  <details><summary>Vocabulary · A, Four verbs</summary><p><strong>fare:</strong> yoga, una passeggiata, sport · <strong>giocare:</strong> a calcio, a carte · <strong>suonare:</strong> la chitarra, il pianoforte · <strong>andare:</strong> al cinema, in piscina, a teatro</p></details>
+  <details><summary>Vocabulary · B, Time dictation</summary><ol><li>9:15</li><li>1:30 (13:30)</li><li>6:45 <span class="note">("le sette meno un quarto" = 7 minus a quarter)</span></li><li>18:50</li><li>11:10</li></ol></details>
+  <details><summary>Vocabulary · C, Time in words</summary><ol><li>Sono le otto.</li><li>È l'una. <span class="note">(singular!)</span></li><li>Sono le dieci e mezza / e mezzo / e trenta.</li><li>È mezzogiorno.</li></ol></details>
+  <details><summary>Vocabulary · E, Schedule</summary><p class="note">Check: il + day for habits; alle + time (all'una); correct verb for each activity; con + person.</p></details>
+</section>
+
+</main>
+<button class="back-to-top" id="backTop" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  "use strict";
+  var KEY = document.body.getAttribute('data-lesson') || 'lesson';
+  var store = {
+    get: function(k){ try { var v = localStorage.getItem(KEY+':'+k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(KEY+':'+k, JSON.stringify(v)); } catch(e){} }
+  };
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- Progress bar, back to top, active section ---------- */
+  var bar = $('#progressBar'), backTop = $('#backTop');
+  var sections = $$('.lesson-section');
+  var menuLinks = $$('#navMenu a');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? Math.min(100, (h.scrollTop || document.body.scrollTop) / max * 100) : 0;
+    bar.style.width = pct + '%'; bar.setAttribute('aria-valuenow', Math.round(pct));
+    backTop.classList.toggle('show', (window.scrollY || h.scrollTop) > 600);
+    var current = null;
+    sections.forEach(function(s){ if (s.getBoundingClientRect().top < 140) current = s.id; });
+    menuLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+current); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  backTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---------- Hamburger menu ---------- */
+  var menuBtn = $('#menuBtn'), menu = $('#navMenu');
+  function setMenu(open){ menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? '✕' : '☰'; }
+  menuBtn.addEventListener('click', function(e){ e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('click', function(e){ if (menu.classList.contains('open') && !menu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Farsi toggle ---------- */
+  var faBtn = $('#faBtn');
+  function setFa(show){ document.body.classList.toggle('fa-hidden', !show); faBtn.setAttribute('aria-pressed', show); store.set('fa', show); }
+  var faPref = store.get('fa'); setFa(faPref === null ? true : faPref);
+  faBtn.addEventListener('click', function(){ setFa(document.body.classList.contains('fa-hidden')); });
+
+  /* ---------- Text-to-speech (Italian) ---------- */
+  var tts = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+  var itVoice = null, rate = 0.9;
+  function pickVoice(){ try { var vs = speechSynthesis.getVoices(); itVoice = vs.filter(function(v){ return /^it([-_]|$)/i.test(v.lang); })[0] || null; } catch(e){} }
+  if (tts){ pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e){} } else { document.body.classList.add('no-tts'); }
+  function utter(t){ var u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; if (itVoice) u.voice = itVoice; u.rate = rate; return u; }
+  function say(t){ if (!tts) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(t)); }
+  function sayAll(list){ if (!tts) return; speechSynthesis.cancel(); list.forEach(function(t){ speechSynthesis.speak(utter(t)); }); }
+
+  /* ---------- Score ---------- */
+  var solved = {}, total = 0, sid = 0;
+  function reg(el){ el.setAttribute('data-sid', 's'+(sid++)); total++; }
+  function solve(el){ var k = el.getAttribute('data-sid'); if (k && !solved[k]) { solved[k] = 1; updScore(); } }
+  function updScore(){ $('#scoreBadge').textContent = '✓ ' + Object.keys(solved).length + '/' + total; }
+  $$('.exercise .blank').forEach(reg);
+  $$('.mcq').forEach(reg);
+  $$('.match .match-col.left button').forEach(reg);
+  $$('.sorter .chip').forEach(reg);
+
+  /* ---------- Fill-in blanks ---------- */
+  function norm(s){ return (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[.,!?;:¿¡"«»()]/g,' ').replace(/\s+/g,' ').trim(); }
+  function strip(s){ return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g,'') : s; }
+  function checkBlank(inp){
+    inp.classList.remove('ok','bad','near');
+    var v = norm(inp.value); if (!v) return null;
+    var ans = (inp.getAttribute('data-a')||'').split('|').map(norm);
+    var res = 'bad';
+    if (inp.getAttribute('data-norm') === 'digits'){
+      var d = v.replace(/\D/g,''); if (ans.some(function(a){ return a.replace(/\D/g,'') === d; })) res = 'ok';
+    } else if (ans.indexOf(v) > -1) res = 'ok';
+    else if (ans.map(strip).indexOf(strip(v)) > -1) res = 'near';
+    inp.classList.add(res);
+    if (res === 'ok' && !inp.classList.contains('revealed')) solve(inp);
+    return res;
+  }
+  function checkExercise(ex){
+    var bl = $$('.blank', ex), ok = 0, near = 0, filled = 0;
+    bl.forEach(function(b){ var r = checkBlank(b); if (r) filled++; if (r === 'ok') ok++; if (r === 'near') near++; });
+    var fb = $('.ex-fb', ex); if (!fb) return;
+    fb.className = 'ex-fb ' + (ok === bl.length ? 'good' : 'meh');
+    fb.textContent = ok === bl.length ? 'Perfetto! ' + ok + '/' + bl.length + ' ✓' :
+      ok + '/' + bl.length + ' corrette' + (near ? ' · ' + near + ' quasi (controlla gli accenti ` ´)' : '') + (filled < bl.length ? ' · ' + (bl.length - filled) + ' vuote' : '');
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('blank')) { e.preventDefault(); checkBlank(e.target); }
+  });
+
+  /* ---------- Matching (shuffle right column) ---------- */
+  $$('.match').forEach(function(m){
+    var col = $('.match-col.right', m); if (!col) return;
+    var items = $$('button', col);
+    for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); col.appendChild(items[j]); items.splice(j,1); }
+  });
+
+  /* ---------- Delegated clicks ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button, .bucket') : null;
+    if (!t) return;
+
+    if (t.classList.contains('say')) { say(t.getAttribute('data-say') || t.textContent); return; }
+    if (t.classList.contains('tile') && t.hasAttribute('data-say')) { say(t.getAttribute('data-say')); return; }
+    if (t.classList.contains('say-scene')) {
+      var sc = document.getElementById(t.getAttribute('data-target'));
+      if (sc) sayAll($$('.line-it', sc).map(function(x){ return x.textContent; }));
+      return;
+    }
+    if (t.classList.contains('stop-audio')) { if (tts) speechSynthesis.cancel(); return; }
+    if (t.classList.contains('rate-toggle')) {
+      rate = rate > 0.8 ? 0.65 : 0.9;
+      $$('.rate-toggle').forEach(function(b){ b.textContent = rate < 0.8 ? '🐢 Lento (ON)' : '🐢 Lento (OFF)'; });
+      return;
+    }
+    if (t.classList.contains('hl-toggle')) {
+      var st = document.getElementById(t.getAttribute('data-target'));
+      if (st) { st.classList.toggle('hl-off'); t.textContent = st.classList.contains('hl-off') ? '🖍️ Evidenzia: OFF' : '🖍️ Evidenzia: ON'; }
+      return;
+    }
+    if (t.classList.contains('btn-check')) { checkExercise(t.closest('.exercise')); return; }
+    if (t.classList.contains('btn-reveal')) {
+      var ex = t.closest('.exercise');
+      $$('.blank', ex).forEach(function(b){ if (!b.classList.contains('ok')) { b.value = (b.getAttribute('data-show') || b.getAttribute('data-a').split('|')[0]); b.classList.add('revealed'); checkBlank(b); } });
+      var fb = $('.ex-fb', ex); if (fb) { fb.className = 'ex-fb meh'; fb.textContent = 'Soluzioni mostrate — rifallo domani senza guardare!'; }
+      return;
+    }
+    if (t.classList.contains('btn-reset')) {
+      var ex2 = t.closest('.exercise');
+      $$('.blank', ex2).forEach(function(b){ b.value=''; b.classList.remove('ok','bad','near','revealed'); });
+      var fb2 = $('.ex-fb', ex2); if (fb2) fb2.textContent = '';
+      return;
+    }
+    /* MCQ */
+    if (t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('opts')) {
+      var q = t.closest('.mcq'); if (!q || q.classList.contains('answered')) return;
+      if (t.getAttribute('data-o') === q.getAttribute('data-a')) {
+        t.classList.add('correct'); q.classList.add('answered'); solve(q);
+        var f = $('.fb', q); if (f) f.textContent = '✓ ' + (q.getAttribute('data-why') || 'Esatto!');
+      } else { t.classList.remove('wrong'); void t.offsetWidth; t.classList.add('wrong'); }
+      return;
+    }
+    /* Match */
+    var mm = t.closest('.match');
+    if (mm && t.tagName === 'BUTTON' && !t.classList.contains('done')) {
+      var side = t.closest('.match-col').classList.contains('left') ? 'left' : 'right';
+      $$('.match-col.' + side + ' button', mm).forEach(function(b){ b.classList.remove('sel'); });
+      t.classList.add('sel');
+      var L = $('.match-col.left button.sel', mm), R = $('.match-col.right button.sel', mm);
+      if (L && R) {
+        if (L.getAttribute('data-k') === R.getAttribute('data-k')) {
+          [L,R].forEach(function(b){ b.classList.remove('sel'); b.classList.add('done'); });
+          solve(L);
+          if (L.hasAttribute('data-say')) say(L.getAttribute('data-say'));
+        } else {
+          [L,R].forEach(function(b){ b.classList.remove('sel','no'); void b.offsetWidth; b.classList.add('no'); });
+        }
+      }
+      return;
+    }
+    /* Sorter */
+    if (t.classList.contains('chip') && !t.classList.contains('placed')) {
+      var srt = t.closest('.sorter'); $$('.chip', srt).forEach(function(c){ c.classList.remove('sel'); }); t.classList.add('sel'); return;
+    }
+    if (t.classList.contains('bucket')) {
+      var s2 = t.closest('.sorter'), chip = $('.chip.sel', s2); if (!chip) return;
+      if (chip.getAttribute('data-c') === t.getAttribute('data-c')) {
+        chip.classList.remove('sel'); chip.classList.add('placed'); $('.drop', t).appendChild(chip); solve(chip);
+        var left = $$('.chips .chip', s2).length, fbs = $('.ex-fb', s2.closest('.exercise') || s2);
+        if (fbs && left === 0) { fbs.className = 'ex-fb good'; fbs.textContent = 'Tutto a posto! ✓'; }
+      } else { t.classList.remove('no'); void t.offsetWidth; t.classList.add('no'); }
+      return;
+    }
+    /* Flashcards */
+    if (t.classList.contains('flashcard')) { t.classList.toggle('flipped'); if (!t.classList.contains('flipped') && t.hasAttribute('data-say')) {} else if (t.hasAttribute('data-say')) say(t.getAttribute('data-say')); return; }
+    /* Self-check */
+    if (t.classList.contains('sc-btn')) {
+      var li = t.closest('li'), idx = $$('.selfcheck li').indexOf(li);
+      $$('.sc-btn', li).forEach(function(b){ b.classList.remove('on'); }); t.classList.add('on');
+      var sc2 = store.get('selfcheck') || {}; sc2[idx] = t.getAttribute('data-v'); store.set('selfcheck', sc2);
+      return;
+    }
+  });
+
+  /* ---------- Timers ---------- */
+  $$('.timer').forEach(function(tm){
+    var secs = parseInt(tm.getAttribute('data-s'), 10) || 60, left = secs, iv = null;
+    var disp = $('.t-display', tm), start = $('.t-start', tm), reset = $('.t-reset', tm);
+    function fmt(n){ return Math.floor(n/60) + ':' + ('0' + (n%60)).slice(-2); }
+    function draw(){ disp.textContent = fmt(left); }
+    draw();
+    start.addEventListener('click', function(){
+      if (iv) { clearInterval(iv); iv = null; tm.classList.remove('running'); start.textContent = '▶ Riprendi'; return; }
+      if (left <= 0) left = secs;
+      tm.classList.remove('done'); tm.classList.add('running'); start.textContent = '⏸ Pausa';
+      iv = setInterval(function(){ left--; draw(); if (left <= 0) { clearInterval(iv); iv = null; tm.classList.remove('running'); tm.classList.add('done'); disp.textContent = 'Stop!'; start.textContent = '▶ Ancora'; try { navigator.vibrate && navigator.vibrate(300); } catch(e){} } }, 1000);
+    });
+    reset.addEventListener('click', function(){ clearInterval(iv); iv = null; left = secs; tm.classList.remove('running','done'); start.textContent = '▶ Start'; draw(); });
+  });
+
+  /* ---------- Persisted textareas, checklists, self-check ---------- */
+  $$('textarea.free').forEach(function(ta){
+    var k = 'ta:' + ta.getAttribute('data-key'); var v = store.get(k); if (v) ta.value = v;
+    ta.addEventListener('input', function(){ store.set(k, ta.value); });
+  });
+  $$('.checklist').forEach(function(cl){
+    var k = 'cl:' + cl.getAttribute('data-key'), saved = store.get(k) || {};
+    $$('input[type=checkbox]', cl).forEach(function(cb, i){ cb.checked = !!saved[i]; cb.addEventListener('change', function(){ saved[i] = cb.checked; store.set(k, saved); }); });
+  });
+  var scSaved = store.get('selfcheck') || {};
+  $$('.selfcheck li').forEach(function(li, i){ if (scSaved[i]) { var b = $('.sc-btn[data-v="' + scSaved[i] + '"]', li); if (b) b.classList.add('on'); } });
+
+  /* ---------- Scrollable tables hint ---------- */
+  function markTables(){ $$('.table-wrap').forEach(function(w){ w.classList.toggle('is-scrollable', w.scrollWidth > w.clientWidth + 2); }); }
+  $$('.table-wrap').forEach(function(w){ if (!$('.scroll-hint', w)) { var h = document.createElement('div'); h.className = 'scroll-hint'; h.textContent = '↔ scorri / scroll'; w.insertBefore(h, w.firstChild); } });
+  window.addEventListener('resize', markTables); markTables();
+
+  updScore(); onScroll();
+})();
+</script>
+</body>
+</html>
